@@ -92,7 +92,7 @@ a img:focus {
   cursor: zoom-in;
 }
 article {
-  overflow-x: hidden;
+  overflow-x: visible;
 }
 blockquote {
   color: gray;
@@ -964,4 +964,25 @@ img::-moz-selection {
 }
 .page-fullscreen footer .copyright a:hover {
   color: #ddd;
+}
+
+.post-container .MathJax_Display,
+.post-container mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25em 0;
+}
+
+.post-container .MathJax_Display > .MathJax,
+.post-container mjx-container[display="true"] > svg {
+  max-width: none;
+}
+
+@media screen and (max-width: 767px) {
+  .post-container .MathJax_Display,
+  .post-container mjx-container[display="true"] {
+    font-size: 90%;
+  }
 }

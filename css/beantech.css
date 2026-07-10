@@ -113,7 +113,7 @@ a img:focus {
 }
 
 article {
-  overflow-x: hidden;
+  overflow-x: visible;
 }
 
 blockquote {
@@ -280,6 +280,27 @@ pre code {
 .post-container .tags a:active {
   color: #0085a1;
   border-color: #0085a1;
+}
+
+.post-container .MathJax_Display,
+.post-container mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25em 0;
+}
+
+.post-container .MathJax_Display > .MathJax,
+.post-container mjx-container[display="true"] > svg {
+  max-width: none;
+}
+
+@media screen and (max-width: 767px) {
+  .post-container .MathJax_Display,
+  .post-container mjx-container[display="true"] {
+    font-size: 90%;
+  }
 }
 
 @media only screen and (max-width: 767px) {

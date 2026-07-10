@@ -394,11 +394,11 @@
             <!-- WordCount start -->
             <div class="blank_box"></div>
             <span class="meta">
-              Estimated Reading Time <span class="post-count">15</span> Minutes
+              Estimated Reading Time <span class="post-count">14</span> Minutes
             </span>
             <div class="blank_box"></div>
             <span class="meta">
-              Words <span class="post-count">2.6k</span> In Total
+              Words <span class="post-count">2.5k</span> In Total
             </span>
             <div class="blank_box"></div>
             <!-- WordCount end -->
@@ -460,74 +460,60 @@
       <!-- Post Container -->
       <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
 
-        <h2 id="一、前向传播">一、前向传播</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">X(1×2) → W₁(2×3) → z₁ → ReLU → a₁ → W₂(3×2) → z₂ → ReLU → a₂ → W₃(2×2) → z₃ → softmax → ŷ → CE loss</span><br></pre></td></tr></table></figure>
-<p>$ \begin{aligned}<br>
-z_1 &amp;= X W_1 + b_1      &amp;\quad (1 \times 3) \<br>
-a_1 &amp;= \text{ReLU}(z_1)  &amp;\quad (1 \times 3) \[4pt]<br>
-z_2 &amp;= a_1 W_2 + b_2     &amp;\quad (1 \times 2) \<br>
-a_2 &amp;= \text{ReLU}(z_2)  &amp;\quad (1 \times 2) \[4pt]<br>
-z_3 &amp;= a_2 W_3 + b_3     &amp;\quad (1 \times 2) \<br>
-\hat{y} &amp;= \text{softmax}(z_3)                               &amp;\quad (1 \times 2) \[4pt]<br>
-L &amp;= -\sum_{k} y_k \ln \hat{y}_k<br>
-\end{aligned} $</p>
-<hr>
-<h2 id="二、矩阵求导公式速查">二、矩阵求导公式速查</h2>
-<blockquote>
+        <h2 id="一、前向传播"><a href="#一、前向传播" class="headerlink" title="一、前向传播"></a>一、前向传播</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">X(1×2) → W₁(2×3) → z₁ → ReLU → a₁ → W₂(3×2) → z₂ → ReLU → a₂ → W₃(2×2) → z₃ → softmax → ŷ → CE loss</span><br></pre></td></tr></table></figure>
+<script type="math/tex; mode=display">
+\begin{aligned}
+z_1 &= X W_1 + b_1      &\quad (1 \times 3) \\
+a_1 &= \text{ReLU}(z_1)  &\quad (1 \times 3) \\[4pt]
+z_2 &= a_1 W_2 + b_2     &\quad (1 \times 2) \\
+a_2 &= \text{ReLU}(z_2)  &\quad (1 \times 2) \\[4pt]
+z_3 &= a_2 W_3 + b_3     &\quad (1 \times 2) \\
+\hat{y} &= \text{softmax}(z_3)                               &\quad (1 \times 2) \\[4pt]
+L &= -\sum_{k} y_k \ln \hat{y}_k
+\end{aligned}</script><hr>
+<h2 id="二、矩阵求导公式速查"><a href="#二、矩阵求导公式速查" class="headerlink" title="二、矩阵求导公式速查"></a>二、矩阵求导公式速查</h2><blockquote>
 <p>分母布局，单样本（批量时除以 $ N $ 或求和）。</p>
 </blockquote>
-<h3 id="线性变换">线性变换</h3>
-<p>$ \boxed{\frac{\partial}{\partial W},(XW + b) = X^T} \tag{R1} $</p>
-<p>$ \boxed{\frac{\partial}{\partial X},(XW + b) = W^T} \tag{R2} $</p>
-<p>$ \boxed{\frac{\partial}{\partial b},(XW + b) = \mathbf{1} \quad\Rightarrow\quad \frac{\partial L}{\partial b} = \sum_{n=1}^{N} \frac{\partial L}{\partial z}} \tag{R3} $</p>
-<h3 id="逐元素激活">逐元素激活</h3>
-<p>$ \boxed{\frac{\partial}{\partial z},f(z) = f,‘(z) \quad\Rightarrow\quad \frac{\partial L}{\partial z} = \frac{\partial L}{\partial a} \odot f,’(z)} \tag{R4} $</p>
-<h3 id="softmax-交叉熵（联合结论）">softmax + 交叉熵（联合结论）</h3>
-<p>$ \boxed{\frac{\partial L}{\partial z_{\text{out}}} = \hat{y} - y} \tag{R5} $</p>
-<blockquote>
-<p>推导见 <a href="#%E9%99%84%E5%BD%95-asoftmax--%E4%BA%A4%E5%8F%89%E7%86%B5%E8%81%94%E5%90%88%E6%B1%82%E5%AF%BC">附录 A</a>。</p>
+<h3 id="线性变换"><a href="#线性变换" class="headerlink" title="线性变换"></a>线性变换</h3><script type="math/tex; mode=display">
+\boxed{\frac{\partial}{\partial W}\,(XW + b) = X^T} \tag{R1}</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial}{\partial X}\,(XW + b) = W^T} \tag{R2}</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial}{\partial b}\,(XW + b) = \mathbf{1} \quad\Rightarrow\quad \frac{\partial L}{\partial b} = \sum_{n=1}^{N} \frac{\partial L}{\partial z}} \tag{R3}</script><h3 id="逐元素激活"><a href="#逐元素激活" class="headerlink" title="逐元素激活"></a>逐元素激活</h3><script type="math/tex; mode=display">
+\boxed{\frac{\partial}{\partial z}\,f(z) = f\,'(z) \quad\Rightarrow\quad \frac{\partial L}{\partial z} = \frac{\partial L}{\partial a} \odot f\,'(z)} \tag{R4}</script><h3 id="softmax-交叉熵（联合结论）"><a href="#softmax-交叉熵（联合结论）" class="headerlink" title="softmax + 交叉熵（联合结论）"></a>softmax + 交叉熵（联合结论）</h3><script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial z_{\text{out}}} = \hat{y} - y} \tag{R5}</script><blockquote>
+<p>推导见 <a href="#附录-asoftmax--交叉熵联合求导">附录 A</a>。</p>
 </blockquote>
 <hr>
-<h2 id="三、反向传播">三、反向传播</h2>
-<h3 id="概览">概览</h3>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">L ──R5──→ ∂L/∂z₃ ──R1──→ ∂L/∂W₃, ∂L/∂b₃</span><br><span class="line">                  ──R2──→ ∂L/∂a₂ ──R4──→ ∂L/∂z₂ ──R1──→ ∂L/∂W₂, ∂L/∂b₂</span><br><span class="line">                                                     ──R2──→ ∂L/∂a₁ ──R4──→ ∂L/∂z₁ ──R1──→ ∂L/∂W₁, ∂L/∂b₁</span><br></pre></td></tr></table></figure>
-<h3 id="第-1-步：输出层起点">第 1 步：输出层起点</h3>
-<p>由 <strong>R5</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial z_3} = \hat{y} - y} \qquad (1 \times 2) $</p>
-<h3 id="第-2-步：输出层参数">第 2 步：输出层参数</h3>
-<p>由 $ z_3 = a_2 W_3 + b_3 $，套 <strong>R1</strong> 和 <strong>R3</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial W_3} = a_2^T \cdot \frac{\partial L}{\partial z_3}} \qquad (2 \times 2) $</p>
-<p>$ \boxed{\frac{\partial L}{\partial b_3} = \sum_{n=1}^{N} \frac{\partial L}{\partial z_3}} \qquad (2,) $</p>
-<h3 id="第-3-步：回传至-z-2">第 3 步：回传至 $ z_2 $</h3>
-<p>由 $ z_3 = a_2 W_3 + b_3 $，套 <strong>R2</strong>：梯度从 $ z_3 $ 传到 $ a_2 $：</p>
-<p>$ \boxed{\frac{\partial L}{\partial a_2} = \frac{\partial L}{\partial z_3} \cdot W_3^T} \qquad (1 \times 2) $</p>
-<p>由 $ a_2 = \text{ReLU}(z_2) $，套 <strong>R4</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial z_2} = \frac{\partial L}{\partial a_2} \odot \text{ReLU}'(z_2)} \qquad (1 \times 2) $</p>
-<h3 id="第-4-步：隐藏层-2-参数">第 4 步：隐藏层 2 参数</h3>
-<p>由 $ z_2 = a_1 W_2 + b_2 $，套 <strong>R1</strong> 和 <strong>R3</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial W_2} = a_1^T \cdot \frac{\partial L}{\partial z_2}} \qquad (3 \times 2) $</p>
-<p>$ \boxed{\frac{\partial L}{\partial b_2} = \sum_{n=1}^{N} \frac{\partial L}{\partial z_2}} \qquad (2,) $</p>
-<h3 id="第-5-步：回传至-z-1">第 5 步：回传至 $ z_1 $</h3>
-<p>由 $ z_2 = a_1 W_2 + b_2 $，套 <strong>R2</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial a_1} = \frac{\partial L}{\partial z_2} \cdot W_2^T} \qquad (1 \times 3) $</p>
-<p>由 $ a_1 = \text{ReLU}(z_1) $，套 <strong>R4</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial z_1} = \frac{\partial L}{\partial a_1} \odot \text{ReLU}'(z_1)} \qquad (1 \times 3) $</p>
-<h3 id="第-6-步：隐藏层-1-参数">第 6 步：隐藏层 1 参数</h3>
-<p>由 $ z_1 = X W_1 + b_1 $，套 <strong>R1</strong> 和 <strong>R3</strong>：</p>
-<p>$ \boxed{\frac{\partial L}{\partial W_1} = X^T \cdot \frac{\partial L}{\partial z_1}} \qquad (2 \times 3) $</p>
-<p>$ \boxed{\frac{\partial L}{\partial b_1} = \sum_{n=1}^{N} \frac{\partial L}{\partial z_1}} \qquad (3,) $</p>
-<h3 id="完整梯度流（一图纵览）">完整梯度流（一图纵览）</h3>
-<p>$ \begin{aligned}<br>
-&amp;\boxed{\frac{\partial L}{\partial z_3} = \hat{y} - y} &amp;&amp;\text{R5} \[6pt]<br>
-&amp;\frac{\partial L}{\partial W_3} = a_2^T \cdot \frac{\partial L}{\partial z_3} &amp;\quad \frac{\partial L}{\partial b_3} &amp;= \sum\frac{\partial L}{\partial z_3} &amp;&amp;\text{R1, R3} \[4pt]<br>
-&amp;\frac{\partial L}{\partial a_2} = \frac{\partial L}{\partial z_3} \cdot W_3^T &amp;&amp; &amp;&amp;\text{R2} \[4pt]<br>
-&amp;\frac{\partial L}{\partial z_2} = \frac{\partial L}{\partial a_2} \odot \text{ReLU}‘(z_2) &amp;&amp; &amp;&amp;\text{R4} \[4pt]<br>
-&amp;\frac{\partial L}{\partial W_2} = a_1^T \cdot \frac{\partial L}{\partial z_2} &amp;\quad \frac{\partial L}{\partial b_2} &amp;= \sum\frac{\partial L}{\partial z_2} &amp;&amp;\text{R1, R3} \[4pt]<br>
-&amp;\frac{\partial L}{\partial a_1} = \frac{\partial L}{\partial z_2} \cdot W_2^T &amp;&amp; &amp;&amp;\text{R2} \[4pt]<br>
-&amp;\frac{\partial L}{\partial z_1} = \frac{\partial L}{\partial a_1} \odot \text{ReLU}’(z_1) &amp;&amp; &amp;&amp;\text{R4} \[4pt]<br>
-&amp;\frac{\partial L}{\partial W_1} = X^T \cdot \frac{\partial L}{\partial z_1} &amp;\quad \frac{\partial L}{\partial b_1} &amp;= \sum\frac{\partial L}{\partial z_1} &amp;&amp;\text{R1, R3}<br>
-\end{aligned} $</p>
-<h3 id="每层统一模式">每层统一模式</h3>
+<h2 id="三、反向传播"><a href="#三、反向传播" class="headerlink" title="三、反向传播"></a>三、反向传播</h2><h3 id="概览"><a href="#概览" class="headerlink" title="概览"></a>概览</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">L ──R5──→ ∂L/∂z₃ ──R1──→ ∂L/∂W₃, ∂L/∂b₃</span><br><span class="line">                  ──R2──→ ∂L/∂a₂ ──R4──→ ∂L/∂z₂ ──R1──→ ∂L/∂W₂, ∂L/∂b₂</span><br><span class="line">                                                     ──R2──→ ∂L/∂a₁ ──R4──→ ∂L/∂z₁ ──R1──→ ∂L/∂W₁, ∂L/∂b₁</span><br></pre></td></tr></table></figure>
+<h3 id="第-1-步：输出层起点"><a href="#第-1-步：输出层起点" class="headerlink" title="第 1 步：输出层起点"></a>第 1 步：输出层起点</h3><p>由 <strong>R5</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial z_3} = \hat{y} - y} \qquad (1 \times 2)</script><h3 id="第-2-步：输出层参数"><a href="#第-2-步：输出层参数" class="headerlink" title="第 2 步：输出层参数"></a>第 2 步：输出层参数</h3><p>由 $ z_3 = a_2 W_3 + b_3 $，套 <strong>R1</strong> 和 <strong>R3</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial W_3} = a_2^T \cdot \frac{\partial L}{\partial z_3}} \qquad (2 \times 2)</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial b_3} = \sum_{n=1}^{N} \frac{\partial L}{\partial z_3}} \qquad (2,)</script><h3 id="第-3-步：回传至-z-2"><a href="#第-3-步：回传至-z-2" class="headerlink" title="第 3 步：回传至 $ z_2 $"></a>第 3 步：回传至 $ z_2 $</h3><p>由 $ z_3 = a_2 W_3 + b_3 $，套 <strong>R2</strong>：梯度从 $ z_3 $ 传到 $ a_2 $：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial a_2} = \frac{\partial L}{\partial z_3} \cdot W_3^T} \qquad (1 \times 2)</script><p>由 $ a_2 = \text{ReLU}(z_2) $，套 <strong>R4</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial z_2} = \frac{\partial L}{\partial a_2} \odot \text{ReLU}'(z_2)} \qquad (1 \times 2)</script><h3 id="第-4-步：隐藏层-2-参数"><a href="#第-4-步：隐藏层-2-参数" class="headerlink" title="第 4 步：隐藏层 2 参数"></a>第 4 步：隐藏层 2 参数</h3><p>由 $ z_2 = a_1 W_2 + b_2 $，套 <strong>R1</strong> 和 <strong>R3</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial W_2} = a_1^T \cdot \frac{\partial L}{\partial z_2}} \qquad (3 \times 2)</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial b_2} = \sum_{n=1}^{N} \frac{\partial L}{\partial z_2}} \qquad (2,)</script><h3 id="第-5-步：回传至-z-1"><a href="#第-5-步：回传至-z-1" class="headerlink" title="第 5 步：回传至 $ z_1 $"></a>第 5 步：回传至 $ z_1 $</h3><p>由 $ z_2 = a_1 W_2 + b_2 $，套 <strong>R2</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial a_1} = \frac{\partial L}{\partial z_2} \cdot W_2^T} \qquad (1 \times 3)</script><p>由 $ a_1 = \text{ReLU}(z_1) $，套 <strong>R4</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial z_1} = \frac{\partial L}{\partial a_1} \odot \text{ReLU}'(z_1)} \qquad (1 \times 3)</script><h3 id="第-6-步：隐藏层-1-参数"><a href="#第-6-步：隐藏层-1-参数" class="headerlink" title="第 6 步：隐藏层 1 参数"></a>第 6 步：隐藏层 1 参数</h3><p>由 $ z_1 = X W_1 + b_1 $，套 <strong>R1</strong> 和 <strong>R3</strong>：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial W_1} = X^T \cdot \frac{\partial L}{\partial z_1}} \qquad (2 \times 3)</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial b_1} = \sum_{n=1}^{N} \frac{\partial L}{\partial z_1}} \qquad (3,)</script><h3 id="完整梯度流（一图纵览）"><a href="#完整梯度流（一图纵览）" class="headerlink" title="完整梯度流（一图纵览）"></a>完整梯度流（一图纵览）</h3><script type="math/tex; mode=display">
+\begin{aligned}
+&\boxed{\frac{\partial L}{\partial z_3} = \hat{y} - y} &&\text{R5} \\[6pt]
+&\frac{\partial L}{\partial W_3} = a_2^T \cdot \frac{\partial L}{\partial z_3} &\quad \frac{\partial L}{\partial b_3} &= \sum\frac{\partial L}{\partial z_3} &&\text{R1, R3} \\[4pt]
+&\frac{\partial L}{\partial a_2} = \frac{\partial L}{\partial z_3} \cdot W_3^T && &&\text{R2} \\[4pt]
+&\frac{\partial L}{\partial z_2} = \frac{\partial L}{\partial a_2} \odot \text{ReLU}'(z_2) && &&\text{R4} \\[4pt]
+&\frac{\partial L}{\partial W_2} = a_1^T \cdot \frac{\partial L}{\partial z_2} &\quad \frac{\partial L}{\partial b_2} &= \sum\frac{\partial L}{\partial z_2} &&\text{R1, R3} \\[4pt]
+&\frac{\partial L}{\partial a_1} = \frac{\partial L}{\partial z_2} \cdot W_2^T && &&\text{R2} \\[4pt]
+&\frac{\partial L}{\partial z_1} = \frac{\partial L}{\partial a_1} \odot \text{ReLU}'(z_1) && &&\text{R4} \\[4pt]
+&\frac{\partial L}{\partial W_1} = X^T \cdot \frac{\partial L}{\partial z_1} &\quad \frac{\partial L}{\partial b_1} &= \sum\frac{\partial L}{\partial z_1} &&\text{R1, R3}
+\end{aligned}</script><h3 id="每层统一模式"><a href="#每层统一模式" class="headerlink" title="每层统一模式"></a>每层统一模式</h3><div class="table-container">
 <table>
 <thead>
 <tr>
@@ -544,12 +530,12 @@ L &amp;= -\sum_{k} y_k \ln \hat{y}_k<br>
 </tr>
 <tr>
 <td style="text-align:center">误差回传（过激活）</td>
-<td style="text-align:left">$ \frac{\partial L}{\partial z_l} = \frac{\partial L}{\partial a_l} \odot f,'(z_l) $</td>
+<td style="text-align:left">$ \frac{\partial L}{\partial z_l} = \frac{\partial L}{\partial a_l} \odot f\,’(z_l) $</td>
 <td style="text-align:center">R4</td>
 </tr>
 <tr>
 <td style="text-align:center">权重梯度</td>
-<td style="text-align:left">$ \frac{\partial L}{\partial W_l} = a_{l-1}^T \cdot \frac{\partial L}{\partial z_l} $</td>
+<td style="text-align:left">$ \frac{\partial L}{\partial W<em>l} = a</em>{l-1}^T \cdot \frac{\partial L}{\partial z_l} $</td>
 <td style="text-align:center">R1</td>
 </tr>
 <tr>
@@ -559,190 +545,178 @@ L &amp;= -\sum_{k} y_k \ln \hat{y}_k<br>
 </tr>
 </tbody>
 </table>
+</div>
 <hr>
-<h2 id="四、数值示例">四、数值示例</h2>
-<p>使用 <code>init_network()</code> 的固定权重，输入 $ X = [1.0,; 0.5] $，标签 $ y = [1,; 0] $。</p>
-<h3 id="4-1-权重">4.1 权重</h3>
-<p>$ \begin{aligned}<br>
-W_1 &amp;= \begin{bmatrix} 0.1 &amp; 0.3 &amp; 0.5 \ 0.2 &amp; 0.4 &amp; 0.6 \end{bmatrix} &amp; b_1 &amp;= [0.1,; 0.2,; 0.3] \[4pt]<br>
-W_2 &amp;= \begin{bmatrix} 0.1 &amp; 0.4 \ 0.2 &amp; 0.5 \ 0.3 &amp; 0.6 \end{bmatrix} &amp; b_2 &amp;= [0.1,; 0.2] \[4pt]<br>
-W_3 &amp;= \begin{bmatrix} 0.1 &amp; 0.3 \ 0.2 &amp; 0.4 \end{bmatrix} &amp; b_3 &amp;= [0.1,; 0.2]<br>
-\end{aligned} $</p>
-<h3 id="4-2-前向传播">4.2 前向传播</h3>
-<p><strong>第 1 层：</strong></p>
-<p>$ \begin{aligned}<br>
-z_1 &amp;= X W_1 + b_1<br>
-= [1.0,; 0.5] \begin{bmatrix} 0.1 &amp; 0.3 &amp; 0.5 \ 0.2 &amp; 0.4 &amp; 0.6 \end{bmatrix} + [0.1,; 0.2,; 0.3] \<br>
-&amp;= [0.2,; 0.5,; 0.8] + [0.1,; 0.2,; 0.3]<br>
-= [0.3,; 0.7,; 1.1] \[4pt]<br>
-a_1 &amp;= \text{ReLU}(z_1) = [0.3,; 0.7,; 1.1]<br>
-\end{aligned} $</p>
-<p><strong>第 2 层：</strong></p>
-<p>$ \begin{aligned}<br>
-z_2 &amp;= a_1 W_2 + b_2<br>
-= [0.3,; 0.7,; 1.1] \begin{bmatrix} 0.1 &amp; 0.4 \ 0.2 &amp; 0.5 \ 0.3 &amp; 0.6 \end{bmatrix} + [0.1,; 0.2] \<br>
-&amp;= [0.50,; 1.13] + [0.1,; 0.2]<br>
-= [0.60,; 1.33] \[4pt]<br>
-a_2 &amp;= \text{ReLU}(z_2) = [0.60,; 1.33]<br>
-\end{aligned} $</p>
-<p><strong>第 3 层（输出）：</strong></p>
-<p>$ \begin{aligned}<br>
-z_3 &amp;= a_2 W_3 + b_3<br>
-= [0.60,; 1.33] \begin{bmatrix} 0.1 &amp; 0.3 \ 0.2 &amp; 0.4 \end{bmatrix} + [0.1,; 0.2] \<br>
-&amp;= [0.326,; 0.712] + [0.1,; 0.2]<br>
-= [0.426,; 0.912] \[4pt]<br>
-\hat{y} &amp;= \text{softmax}(z_3)<br>
-= \frac{[e^{0.426},; e^{0.912}]}{1.531 + 2.489}<br>
-= \frac{[1.531,; 2.489]}{4.020}<br>
-= [0.381,; 0.619] \[4pt]<br>
-L &amp;= -\big(1 \cdot \ln 0.381 + 0 \cdot \ln 0.619\big) = 0.965<br>
-\end{aligned} $</p>
-<p><strong>中间结果缓存：</strong></p>
-<p>$ \begin{aligned}<br>
-X &amp;= [1.0,; 0.5]           &amp;\quad z_1 &amp;= [0.3,; 0.7,; 1.1]         &amp;\quad a_1 &amp;= [0.3,; 0.7,; 1.1] \<br>
-z_2 &amp;= [0.60,; 1.33]       &amp;\quad a_2 &amp;= [0.60,; 1.33]               &amp;\quad z_3 &amp;= [0.426,; 0.912]<br>
-\end{aligned} $</p>
-<h3 id="4-3-反向传播">4.3 反向传播</h3>
-<p><strong>起点（R5）：</strong></p>
-<p>$ \frac{\partial L}{\partial z_3} = \hat{y} - y = [0.381,; 0.619] - [1,; 0] = [-0.619,; 0.619] $</p>
-<p><strong>输出层参数（R1、R3）：</strong></p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial W_3}<br>
-&amp;= a_2^T \cdot \frac{\partial L}{\partial z_3}<br>
-= \begin{bmatrix} 0.60 \ 1.33 \end{bmatrix} [-0.619,; 0.619]<br>
-= \begin{bmatrix} -0.371 &amp; 0.371 \ -0.823 &amp; 0.823 \end{bmatrix} \[8pt]<br>
-\frac{\partial L}{\partial b_3} &amp;= [-0.619,; 0.619]<br>
-\end{aligned} $</p>
-<p><strong>回传至 <strong>$ z_2 $</strong>（R2 → R4）：</strong></p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial a_2}<br>
-&amp;= \frac{\partial L}{\partial z_3} \cdot W_3^T<br>
-= [-0.619,; 0.619] \begin{bmatrix} 0.1 &amp; 0.2 \ 0.3 &amp; 0.4 \end{bmatrix}<br>
-= [0.124,; 0.124] \[6pt]<br>
-\frac{\partial L}{\partial z_2}<br>
-&amp;= \frac{\partial L}{\partial a_2} \odot \text{ReLU}'(z_2)<br>
-= [0.124,; 0.124] \odot [1,; 1]<br>
-= [0.124,; 0.124]<br>
-\end{aligned} $</p>
-<p><strong>隐藏层 2 参数（R1、R3）：</strong></p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial W_2}<br>
-&amp;= a_1^T \cdot \frac{\partial L}{\partial z_2}<br>
-= \begin{bmatrix} 0.3 \ 0.7 \ 1.1 \end{bmatrix} [0.124,; 0.124]<br>
-= \begin{bmatrix} 0.037 &amp; 0.037 \ 0.087 &amp; 0.087 \ 0.136 &amp; 0.136 \end{bmatrix} \[8pt]<br>
-\frac{\partial L}{\partial b_2} &amp;= [0.124,; 0.124]<br>
-\end{aligned} $</p>
-<p><strong>回传至 <strong>$ z_1 $</strong>（R2 → R4）：</strong></p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial a_1}<br>
-&amp;= \frac{\partial L}{\partial z_2} \cdot W_2^T<br>
-= [0.124,; 0.124] \begin{bmatrix} 0.1 &amp; 0.2 &amp; 0.3 \ 0.4 &amp; 0.5 &amp; 0.6 \end{bmatrix}<br>
-= [0.062,; 0.087,; 0.112] \[6pt]<br>
-\frac{\partial L}{\partial z_1}<br>
-&amp;= \frac{\partial L}{\partial a_1} \odot \text{ReLU}'(z_1)<br>
-= [0.062,; 0.087,; 0.112] \odot [1,; 1,; 1]<br>
-= [0.062,; 0.087,; 0.112]<br>
-\end{aligned} $</p>
-<p><strong>隐藏层 1 参数（R1、R3）：</strong></p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial W_1}<br>
-&amp;= X^T \cdot \frac{\partial L}{\partial z_1}<br>
-= \begin{bmatrix} 1.0 \ 0.5 \end{bmatrix} [0.062,; 0.087,; 0.112]<br>
-= \begin{bmatrix} 0.062 &amp; 0.087 &amp; 0.112 \ 0.031 &amp; 0.043 &amp; 0.056 \end{bmatrix} \[8pt]<br>
-\frac{\partial L}{\partial b_1} &amp;= [0.062,; 0.087,; 0.112]<br>
-\end{aligned} $</p>
-<h3 id="4-4-梯度汇总">4.4 梯度汇总</h3>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial W_3} &amp;= \begin{bmatrix} -0.371 &amp; 0.371 \ -0.823 &amp; 0.823 \end{bmatrix} &amp;\quad \frac{\partial L}{\partial b_3} &amp;= [-0.619,; 0.619] \[6pt]<br>
-\frac{\partial L}{\partial W_2} &amp;= \begin{bmatrix} 0.037 &amp; 0.037 \ 0.087 &amp; 0.087 \ 0.136 &amp; 0.136 \end{bmatrix} &amp;\quad \frac{\partial L}{\partial b_2} &amp;= [0.124,; 0.124] \[6pt]<br>
-\frac{\partial L}{\partial W_1} &amp;= \begin{bmatrix} 0.062 &amp; 0.087 &amp; 0.112 \ 0.031 &amp; 0.043 &amp; 0.056 \end{bmatrix} &amp;\quad \frac{\partial L}{\partial b_1} &amp;= [0.062,; 0.087,; 0.112]<br>
-\end{aligned} $</p>
-<h3 id="4-5-参数更新（lr-0-1）">4.5 参数更新（lr = 0.1）</h3>
-<p>$ \begin{aligned}<br>
-W_3 &amp;\leftarrow \begin{bmatrix} 0.1 &amp; 0.3 \ 0.2 &amp; 0.4 \end{bmatrix}<br>
-- 0.1 \begin{bmatrix} -0.371 &amp; 0.371 \ -0.823 &amp; 0.823 \end{bmatrix}<br>
-= \begin{bmatrix} 0.137 &amp; 0.263 \ 0.282 &amp; 0.318 \end{bmatrix} \[6pt]<br>
-b_3 &amp;\leftarrow [0.1,; 0.2] - 0.1[-0.619,; 0.619]<br>
-= [0.162,; 0.138]<br>
-\end{aligned} $</p>
-<blockquote>
+<h2 id="四、数值示例"><a href="#四、数值示例" class="headerlink" title="四、数值示例"></a>四、数值示例</h2><p>使用 <code>init_network()</code> 的固定权重，输入 $ X = [1.0,\; 0.5] $，标签 $ y = [1,\; 0] $。</p>
+<h3 id="4-1-权重"><a href="#4-1-权重" class="headerlink" title="4.1 权重"></a>4.1 权重</h3><script type="math/tex; mode=display">
+\begin{aligned}
+W_1 &= \begin{bmatrix} 0.1 & 0.3 & 0.5 \\ 0.2 & 0.4 & 0.6 \end{bmatrix} & b_1 &= [0.1,\; 0.2,\; 0.3] \\[4pt]
+W_2 &= \begin{bmatrix} 0.1 & 0.4 \\ 0.2 & 0.5 \\ 0.3 & 0.6 \end{bmatrix} & b_2 &= [0.1,\; 0.2] \\[4pt]
+W_3 &= \begin{bmatrix} 0.1 & 0.3 \\ 0.2 & 0.4 \end{bmatrix} & b_3 &= [0.1,\; 0.2]
+\end{aligned}</script><h3 id="4-2-前向传播"><a href="#4-2-前向传播" class="headerlink" title="4.2 前向传播"></a>4.2 前向传播</h3><p><strong>第 1 层：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+z_1 &= X W_1 + b_1
+    = [1.0,\; 0.5] \begin{bmatrix} 0.1 & 0.3 & 0.5 \\ 0.2 & 0.4 & 0.6 \end{bmatrix} + [0.1,\; 0.2,\; 0.3] \\
+    &= [0.2,\; 0.5,\; 0.8] + [0.1,\; 0.2,\; 0.3]
+     = [0.3,\; 0.7,\; 1.1] \\[4pt]
+a_1 &= \text{ReLU}(z_1) = [0.3,\; 0.7,\; 1.1]
+\end{aligned}</script><p><strong>第 2 层：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+z_2 &= a_1 W_2 + b_2
+    = [0.3,\; 0.7,\; 1.1] \begin{bmatrix} 0.1 & 0.4 \\ 0.2 & 0.5 \\ 0.3 & 0.6 \end{bmatrix} + [0.1,\; 0.2] \\
+    &= [0.50,\; 1.13] + [0.1,\; 0.2]
+     = [0.60,\; 1.33] \\[4pt]
+a_2 &= \text{ReLU}(z_2) = [0.60,\; 1.33]
+\end{aligned}</script><p><strong>第 3 层（输出）：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+z_3 &= a_2 W_3 + b_3
+    = [0.60,\; 1.33] \begin{bmatrix} 0.1 & 0.3 \\ 0.2 & 0.4 \end{bmatrix} + [0.1,\; 0.2] \\
+    &= [0.326,\; 0.712] + [0.1,\; 0.2]
+     = [0.426,\; 0.912] \\[4pt]
+\hat{y} &= \text{softmax}(z_3)
+        = \frac{[e^{0.426},\; e^{0.912}]}{1.531 + 2.489}
+        = \frac{[1.531,\; 2.489]}{4.020}
+        = [0.381,\; 0.619] \\[4pt]
+L &= -\big(1 \cdot \ln 0.381 + 0 \cdot \ln 0.619\big) = 0.965
+\end{aligned}</script><p><strong>中间结果缓存：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+X &= [1.0,\; 0.5]           &\quad z_1 &= [0.3,\; 0.7,\; 1.1]         &\quad a_1 &= [0.3,\; 0.7,\; 1.1] \\
+z_2 &= [0.60,\; 1.33]       &\quad a_2 &= [0.60,\; 1.33]               &\quad z_3 &= [0.426,\; 0.912]
+\end{aligned}</script><h3 id="4-3-反向传播"><a href="#4-3-反向传播" class="headerlink" title="4.3 反向传播"></a>4.3 反向传播</h3><p><strong>起点（R5）：</strong></p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial z_3} = \hat{y} - y = [0.381,\; 0.619] - [1,\; 0] = [-0.619,\; 0.619]</script><p><strong>输出层参数（R1、R3）：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial W_3}
+&= a_2^T \cdot \frac{\partial L}{\partial z_3}
+ = \begin{bmatrix} 0.60 \\ 1.33 \end{bmatrix} [-0.619,\; 0.619]
+ = \begin{bmatrix} -0.371 & 0.371 \\ -0.823 & 0.823 \end{bmatrix} \\[8pt]
+\frac{\partial L}{\partial b_3} &= [-0.619,\; 0.619]
+\end{aligned}</script><p><strong>回传至 </strong>$ z_2 $<strong>（R2 → R4）：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial a_2}
+&= \frac{\partial L}{\partial z_3} \cdot W_3^T
+ = [-0.619,\; 0.619] \begin{bmatrix} 0.1 & 0.2 \\ 0.3 & 0.4 \end{bmatrix}
+ = [0.124,\; 0.124] \\[6pt]
+\frac{\partial L}{\partial z_2}
+&= \frac{\partial L}{\partial a_2} \odot \text{ReLU}'(z_2)
+ = [0.124,\; 0.124] \odot [1,\; 1]
+ = [0.124,\; 0.124]
+\end{aligned}</script><p><strong>隐藏层 2 参数（R1、R3）：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial W_2}
+&= a_1^T \cdot \frac{\partial L}{\partial z_2}
+ = \begin{bmatrix} 0.3 \\ 0.7 \\ 1.1 \end{bmatrix} [0.124,\; 0.124]
+ = \begin{bmatrix} 0.037 & 0.037 \\ 0.087 & 0.087 \\ 0.136 & 0.136 \end{bmatrix} \\[8pt]
+\frac{\partial L}{\partial b_2} &= [0.124,\; 0.124]
+\end{aligned}</script><p><strong>回传至 </strong>$ z_1 $<strong>（R2 → R4）：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial a_1}
+&= \frac{\partial L}{\partial z_2} \cdot W_2^T
+ = [0.124,\; 0.124] \begin{bmatrix} 0.1 & 0.2 & 0.3 \\ 0.4 & 0.5 & 0.6 \end{bmatrix}
+ = [0.062,\; 0.087,\; 0.112] \\[6pt]
+\frac{\partial L}{\partial z_1}
+&= \frac{\partial L}{\partial a_1} \odot \text{ReLU}'(z_1)
+ = [0.062,\; 0.087,\; 0.112] \odot [1,\; 1,\; 1]
+ = [0.062,\; 0.087,\; 0.112]
+\end{aligned}</script><p><strong>隐藏层 1 参数（R1、R3）：</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial W_1}
+&= X^T \cdot \frac{\partial L}{\partial z_1}
+ = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} [0.062,\; 0.087,\; 0.112]
+ = \begin{bmatrix} 0.062 & 0.087 & 0.112 \\ 0.031 & 0.043 & 0.056 \end{bmatrix} \\[8pt]
+\frac{\partial L}{\partial b_1} &= [0.062,\; 0.087,\; 0.112]
+\end{aligned}</script><h3 id="4-4-梯度汇总"><a href="#4-4-梯度汇总" class="headerlink" title="4.4 梯度汇总"></a>4.4 梯度汇总</h3><script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial W_3} &= \begin{bmatrix} -0.371 & 0.371 \\ -0.823 & 0.823 \end{bmatrix} &\quad \frac{\partial L}{\partial b_3} &= [-0.619,\; 0.619] \\[6pt]
+\frac{\partial L}{\partial W_2} &= \begin{bmatrix} 0.037 & 0.037 \\ 0.087 & 0.087 \\ 0.136 & 0.136 \end{bmatrix} &\quad \frac{\partial L}{\partial b_2} &= [0.124,\; 0.124] \\[6pt]
+\frac{\partial L}{\partial W_1} &= \begin{bmatrix} 0.062 & 0.087 & 0.112 \\ 0.031 & 0.043 & 0.056 \end{bmatrix} &\quad \frac{\partial L}{\partial b_1} &= [0.062,\; 0.087,\; 0.112]
+\end{aligned}</script><h3 id="4-5-参数更新（lr-0-1）"><a href="#4-5-参数更新（lr-0-1）" class="headerlink" title="4.5 参数更新（lr = 0.1）"></a>4.5 参数更新（lr = 0.1）</h3><script type="math/tex; mode=display">
+\begin{aligned}
+W_3 &\leftarrow \begin{bmatrix} 0.1 & 0.3 \\ 0.2 & 0.4 \end{bmatrix}
+      - 0.1 \begin{bmatrix} -0.371 & 0.371 \\ -0.823 & 0.823 \end{bmatrix}
+     = \begin{bmatrix} 0.137 & 0.263 \\ 0.282 & 0.318 \end{bmatrix} \\[6pt]
+b_3 &\leftarrow [0.1,\; 0.2] - 0.1[-0.619,\; 0.619]
+     = [0.162,\; 0.138]
+\end{aligned}</script><blockquote>
 <p>$ W_3 $ 第一列增大，因为预测值 $ [0.381, 0.619] $ 需要向标签 $ [1, 0] $ 靠近 ——与直觉一致。</p>
 </blockquote>
 <hr>
-<h2 id="附录">附录</h2>
-<h3 id="附录-A：softmax-交叉熵联合求导（R5-推导）">附录 A：softmax + 交叉熵联合求导（R5 推导）</h3>
-<p><strong>softmax 定义：</strong></p>
-<p>$ \hat{y}_i = \frac{e^{z_i}}{\sum_j e^{z_j}} $</p>
-<p><strong>交叉熵：</strong></p>
-<p>$ L = -\sum_k y_k \ln \hat{y}_k $</p>
-<p><strong>链式法则：</strong></p>
-<p>$ \frac{\partial L}{\partial z_i} = \sum_k \frac{\partial L}{\partial \hat{y}_k} \cdot \frac{\partial \hat{y}_k}{\partial z_i} $</p>
-<p><strong>第一步：交叉熵对 softmax 输出求导</strong></p>
-<p>$ \frac{\partial L}{\partial \hat{y}_k} = -\frac{y_k}{\hat{y}_k} $</p>
-<p><strong>第二步：softmax 雅可比矩阵</strong></p>
-<p>$ \frac{\partial \hat{y}_k}{\partial z_i} =<br>
-\begin{cases}<br>
-\hat{y}_i (1 - \hat{y}_i) &amp; k = i \quad\text{(对角线)} \[4pt]<br>
--\hat{y}_k \cdot \hat{y}_i   &amp; k \neq i \quad\text{(非对角线)}<br>
-\end{cases} $</p>
-<p><strong>第三步：代入展开</strong></p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial z_i}<br>
-&amp;= \underbrace{\left(-\frac{y_i}{\hat{y}<em>i}\right)}</em>{k=i} \cdot \underbrace{\hat{y}_i(1 - \hat{y}<em>i)}</em>{k=i}</p>
-<ul>
-<li>\sum_{k \neq i} \underbrace{\left(-\frac{y_k}{\hat{y}<em>k}\right)}</em>{k \neq i} \cdot \underbrace{(-\hat{y}_k \hat{y}<em>i)}</em>{k \neq i} \[4pt]<br>
-&amp;= -y_i(1 - \hat{y}<em>i) + \sum</em>{k \neq i} y_k \hat{y}_i \[4pt]<br>
-&amp;= -y_i + y_i \hat{y}_i + \hat{y}<em>i \sum</em>{k \neq i} y_k<br>
-\end{aligned} $</li>
-</ul>
-<p>因为 $ y $ 是 one-hot 向量，$ \sum_{k \neq i} y_k = 1 - y_i $：</p>
-<p>$ \begin{aligned}<br>
-\frac{\partial L}{\partial z_i}<br>
-&amp;= -y_i + y_i \hat{y}_i + \hat{y}_i (1 - y_i) \<br>
-&amp;= -y_i + \cancel{y_i \hat{y}_i} + \hat{y}_i - \cancel{y_i \hat{y}_i} \<br>
-&amp;= \hat{y}_i - y_i<br>
-\end{aligned} $</p>
-<p>写成向量形式：</p>
-<p>$ \boxed{\frac{\partial L}{\partial z_{\text{out}}} = \hat{y} - y} $</p>
-<hr>
-<h3 id="附录-B：R1-推导-——-frac-partial-partial-W-XW-b-X-T">附录 B：R1 推导 —— $ \frac{\partial}{\partial W}(XW + b) = X^T $</h3>
-<p>考虑 $ Z = XW + b $，其中 $ X \in \mathbb{R}^{1 \times m} $，$ W \in \mathbb{R}^{m \times n} $，$ Z \in \mathbb{R}^{1 \times n} $。</p>
+<h2 id="附录"><a href="#附录" class="headerlink" title="附录"></a>附录</h2><h3 id="附录-A：softmax-交叉熵联合求导（R5-推导）"><a href="#附录-A：softmax-交叉熵联合求导（R5-推导）" class="headerlink" title="附录 A：softmax + 交叉熵联合求导（R5 推导）"></a>附录 A：softmax + 交叉熵联合求导（R5 推导）</h3><p><strong>softmax 定义：</strong></p>
+<script type="math/tex; mode=display">
+\hat{y}_i = \frac{e^{z_i}}{\sum_j e^{z_j}}</script><p><strong>交叉熵：</strong></p>
+<script type="math/tex; mode=display">
+L = -\sum_k y_k \ln \hat{y}_k</script><p><strong>链式法则：</strong></p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial z_i} = \sum_k \frac{\partial L}{\partial \hat{y}_k} \cdot \frac{\partial \hat{y}_k}{\partial z_i}</script><p><strong>第一步：交叉熵对 softmax 输出求导</strong></p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial \hat{y}_k} = -\frac{y_k}{\hat{y}_k}</script><p><strong>第二步：softmax 雅可比矩阵</strong></p>
+<script type="math/tex; mode=display">
+\frac{\partial \hat{y}_k}{\partial z_i} =
+\begin{cases}
+\hat{y}_i (1 - \hat{y}_i) & k = i \quad\text{(对角线)} \\[4pt]
+-\hat{y}_k \cdot \hat{y}_i   & k \neq i \quad\text{(非对角线)}
+\end{cases}</script><p><strong>第三步：代入展开</strong></p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial z_i}
+&= \underbrace{\left(-\frac{y_i}{\hat{y}_i}\right)}_{k=i} \cdot \underbrace{\hat{y}_i(1 - \hat{y}_i)}_{k=i}
+ + \sum_{k \neq i} \underbrace{\left(-\frac{y_k}{\hat{y}_k}\right)}_{k \neq i} \cdot \underbrace{(-\hat{y}_k \hat{y}_i)}_{k \neq i} \\[4pt]
+&= -y_i(1 - \hat{y}_i) + \sum_{k \neq i} y_k \hat{y}_i \\[4pt]
+&= -y_i + y_i \hat{y}_i + \hat{y}_i \sum_{k \neq i} y_k
+\end{aligned}</script><p>因为 $ y $ 是 one-hot 向量，$ \sum_{k \neq i} y_k = 1 - y_i $：</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\frac{\partial L}{\partial z_i}
+&= -y_i + y_i \hat{y}_i + \hat{y}_i (1 - y_i) \\
+&= -y_i + \cancel{y_i \hat{y}_i} + \hat{y}_i - \cancel{y_i \hat{y}_i} \\
+&= \hat{y}_i - y_i
+\end{aligned}</script><p>写成向量形式：</p>
+<script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial z_{\text{out}}} = \hat{y} - y}</script><hr>
+<h3 id="附录-B：R1-推导-——-frac-partial-partial-W-XW-b-X-T"><a href="#附录-B：R1-推导-——-frac-partial-partial-W-XW-b-X-T" class="headerlink" title="附录 B：R1 推导 —— $ \frac{\partial}{\partial W}(XW + b) = X^T $"></a>附录 B：R1 推导 —— $ \frac{\partial}{\partial W}(XW + b) = X^T $</h3><p>考虑 $ Z = XW + b $，其中 $ X \in \mathbb{R}^{1 \times m} $，$ W \in \mathbb{R}^{m \times n} $，$ Z \in \mathbb{R}^{1 \times n} $。</p>
 <p>展开 $ Z $ 的第 $ j $ 列：</p>
-<p>$ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j $</p>
-<p>对 $ w_{ij} $ 求偏导：</p>
-<p>$ \frac{\partial z_j}{\partial w_{ij}} = x_i \quad (\text{只有 }p=i\text{ 的项留下来}) $</p>
-<p>设上游传入的梯度为 $ \delta = \frac{\partial L}{\partial Z} \in \mathbb{R}^{1 \times n} $，由链式法则：</p>
-<p>$ \frac{\partial L}{\partial w_{ij}} = \sum_{j’=1}^{n} \delta_{j’} \cdot \frac{\partial z_{j’}}{\partial w_{ij}} = \delta_j \cdot x_i $</p>
-<p>写成矩阵形式：</p>
-<p>$ \frac{\partial L}{\partial W} =<br>
-\begin{bmatrix}<br>
-x_1 \delta_1 &amp; x_1 \delta_2 &amp; \cdots \<br>
-x_2 \delta_1 &amp; x_2 \delta_2 &amp; \cdots \<br>
-\vdots &amp; \vdots &amp; \ddots<br>
-\end{bmatrix}<br>
-= X^T \cdot \delta $</p>
-<p>$ \boxed{\frac{\partial L}{\partial W} = X^T \cdot \frac{\partial L}{\partial Z}} $</p>
-<blockquote>
+<script type="math/tex; mode=display">
+z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j</script><p>对 $ w_{ij} $ 求偏导：</p>
+<script type="math/tex; mode=display">
+\frac{\partial z_j}{\partial w_{ij}} = x_i \quad (\text{只有 }p=i\text{ 的项留下来})</script><p>设上游传入的梯度为 $ \delta = \frac{\partial L}{\partial Z} \in \mathbb{R}^{1 \times n} $，由链式法则：</p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial w_{ij}} = \sum_{j'=1}^{n} \delta_{j'} \cdot \frac{\partial z_{j'}}{\partial w_{ij}} = \delta_j \cdot x_i</script><p>写成矩阵形式：</p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial W} =
+\begin{bmatrix}
+x_1 \delta_1 & x_1 \delta_2 & \cdots \\
+x_2 \delta_1 & x_2 \delta_2 & \cdots \\
+\vdots & \vdots & \ddots
+\end{bmatrix}
+= X^T \cdot \delta</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial W} = X^T \cdot \frac{\partial L}{\partial Z}}</script><blockquote>
 <p>批量时：$ (N \times m) $ 的 $ X^T $ 为 $ (m \times N) $，与 $ \delta_{(N \times n)} $ 相乘得 $ (m \times n) $，天然对 $ N $ 个样本求和。</p>
 </blockquote>
 <hr>
-<h3 id="附录-C：R2-推导-——-frac-partial-partial-X-XW-b-W-T">附录 C：R2 推导 —— $ \frac{\partial}{\partial X}(XW + b) = W^T $</h3>
-<p>考虑 $ Z = XW + b $，展开：</p>
-<p>$ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j $</p>
-<p>对 $ x_i $ 求偏导：</p>
-<p>$ \frac{\partial z_j}{\partial x_i} = w_{ij} $</p>
-<p>链式法则：</p>
-<p>$ \frac{\partial L}{\partial x_i} = \sum_{j=1}^{n} \delta_j \cdot w_{ij} $</p>
-<p>写成向量形式：</p>
-<p>$ \frac{\partial L}{\partial X} = \delta \cdot W^T $</p>
-<p>$ \boxed{\frac{\partial L}{\partial X} = \frac{\partial L}{\partial Z} \cdot W^T} $</p>
-<hr>
-<h3 id="附录-D：ReLU-及其导数">附录 D：ReLU 及其导数</h3>
-<p>$ \text{ReLU}(x) = \max(0, x) $</p>
-<p>$ \text{ReLU}'(x) = \begin{cases} 1 & x &gt; 0 \\ 0 & x \leq 0 \end{cases} $</p>
-<p>逐元素应用，梯度用 Hadamard 积（$ \odot $）：</p>
-<p>$ \frac{\partial L}{\partial z} = \frac{\partial L}{\partial a} \odot \text{ReLU}'(z) $</p>
-<p>直观理解：$ z_i \leq 0 $ 的神经元对损失没有贡献（梯度为 0），反向传播时信号在此被截断。</p>
+<h3 id="附录-C：R2-推导-——-frac-partial-partial-X-XW-b-W-T"><a href="#附录-C：R2-推导-——-frac-partial-partial-X-XW-b-W-T" class="headerlink" title="附录 C：R2 推导 —— $ \frac{\partial}{\partial X}(XW + b) = W^T $"></a>附录 C：R2 推导 —— $ \frac{\partial}{\partial X}(XW + b) = W^T $</h3><p>考虑 $ Z = XW + b $，展开：</p>
+<script type="math/tex; mode=display">
+z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j</script><p>对 $ x_i $ 求偏导：</p>
+<script type="math/tex; mode=display">
+\frac{\partial z_j}{\partial x_i} = w_{ij}</script><p>链式法则：</p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial x_i} = \sum_{j=1}^{n} \delta_j \cdot w_{ij}</script><p>写成向量形式：</p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial X} = \delta \cdot W^T</script><script type="math/tex; mode=display">
+\boxed{\frac{\partial L}{\partial X} = \frac{\partial L}{\partial Z} \cdot W^T}</script><hr>
+<h3 id="附录-D：ReLU-及其导数"><a href="#附录-D：ReLU-及其导数" class="headerlink" title="附录 D：ReLU 及其导数"></a>附录 D：ReLU 及其导数</h3><script type="math/tex; mode=display">
+\text{ReLU}(x) = \max(0, x)</script><script type="math/tex; mode=display">
+\text{ReLU}'(x) = \begin{cases} 1 & x > 0 \\ 0 & x \leq 0 \end{cases}</script><p>逐元素应用，梯度用 Hadamard 积（$ \odot $）：</p>
+<script type="math/tex; mode=display">
+\frac{\partial L}{\partial z} = \frac{\partial L}{\partial a} \odot \text{ReLU}'(z)</script><p>直观理解：$ z_i \leq 0 $ 的神经元对损失没有贡献（梯度为 0），反向传播时信号在此被截断。</p>
 
 
         <hr>
