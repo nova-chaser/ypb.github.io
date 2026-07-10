@@ -246,6 +246,17 @@
           
           
           <li>
+            <a href="/tags/">
+              
+              标签
+              
+              
+            </a>
+          </li>
+          
+          
+          
+          <li>
             <a href="/archive/">
               
               归档
@@ -260,17 +271,6 @@
             <a href="/categories/">
               
               分类
-              
-              
-            </a>
-          </li>
-          
-          
-          
-          <li>
-            <a href="/tags/">
-              
-              标签
               
               
             </a>
@@ -475,35 +475,35 @@
 </ul>
 <p><strong>经典举例</strong>：</p>
 <p>现在有三个状态，晴天 (S1)、阴天 (S2)、雨天 (S3)，转移概率矩阵为：</p>
-<p>$$ P =<br>
-\left(<br>
-\begin{array}{cccc}<br>
-0.8 & 0.1 & 0.1\\<br>
-0.3 & 0.4 & 0.3\\<br>
-0.2 & 0.5 & 0.3\\<br>
-\end{array}<br>
+<p>$$ P =
+\left(
+    \begin{array}{cccc}
+        0.8 & 0.1 & 0.1\\
+        0.3 & 0.4 & 0.3\\
+        0.2 & 0.5 & 0.3\\
+    \end{array}
 \right) $$</p>
 <p>以第一行为例，含义是： 从 S1 到 S1的概率是0.8，从 S1 到 S2的概率是0.1，从 S1 到 S3的概率是0.1</p>
 <p>假设今天是晴天，初始状态为$ π_0=(1\ 0\ 0) $</p>
 <p>使用转移概率矩阵计算明天的状态分布：</p>
-<p>$$ π_1=π_0 ·P=(1\ 0\ 0)·<br>
-\left(<br>
-\begin{array}{cccc}<br>
-0.8 & 0.1 & 0.1\\<br>
-0.3 & 0.4 & 0.3\\<br>
-0.2 & 0.5 & 0.3\\<br>
-\end{array}<br>
-\right)<br>
+<p>$$ π_1=π_0 ·P=(1\ 0\ 0)·
+\left(
+    \begin{array}{cccc}
+        0.8 & 0.1 & 0.1\\
+        0.3 & 0.4 & 0.3\\
+        0.2 & 0.5 & 0.3\\
+    \end{array}
+\right)
 =(0.8\ 0.1\ 0.1) $$</p>
 <p>计算后续状态（后天）：</p>
-<p>$$ π_2=π_1 ·P=(0.8\ 0.1\ 0.1)·<br>
-\left(<br>
-\begin{array}{cccc}<br>
-0.8 & 0.1 & 0.1\\<br>
-0.3 & 0.4 & 0.3\\<br>
-0.2 & 0.5 & 0.3\\<br>
-\end{array}<br>
-\right)<br>
+<p>$$ π_2=π_1 ·P=(0.8\ 0.1\ 0.1)·
+\left(
+    \begin{array}{cccc}
+        0.8 & 0.1 & 0.1\\
+        0.3 & 0.4 & 0.3\\
+        0.2 & 0.5 & 0.3\\
+    \end{array}
+\right)
 =(0.69\ 0.17\ 0.14) $$</p>
 <p>可以继续通过这种方式来计算未来几天的状态分布。</p>
 <h2 id="2、HMM简介">2、HMM简介</h2>
@@ -553,7 +553,7 @@
 </ul>
 <p><strong>问题解决</strong>：</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1727599533093-18b60870-c605-4268-af42-0b488d0b6026.png" width="364.8" title="" crop="0,0,1,1" id="u50f7a264" class="ne-image">
-<p>$ P=P(D6)<em>P(D6  \rightarrow 1)<em>P(D6\rightarrow D8)<em>P(D8 \rightarrow 6)<em>P(D8 \rightarrow D8)<em>P(D8 \rightarrow 3)=\frac{1}{3}</em>\frac{1}{6}</em>\frac{1}{3}</em>\frac{1}{8}</em>\frac{1}{3}</em>\frac{1}{8} $</p>
+<p>$ P=P(D6)*P(D6  \rightarrow 1)*P(D6\rightarrow D8)*P(D8 \rightarrow 6)*P(D8 \rightarrow D8)*P(D8 \rightarrow 3)=\frac{1}{3}*\frac{1}{6}*\frac{1}{3}*\frac{1}{8}*\frac{1}{3}*\frac{1}{8} $</p>
 <ol start="3">
 <li>知道骰子有几种（隐含状态数量），不知道每种骰子是什么（转换概率），观测到很多次掷骰子的结果（可见状态链），反推每种骰子是什么（转换概率）</li>
 </ol>
@@ -872,6 +872,20 @@
   
 
 
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      processEscapes: true
+    },
+    'HTML-CSS': { linebreaks: { automatic: true } },
+    SVG: { linebreaks: { automatic: true } }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -1250,23 +1264,5 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 
 
 		
-	<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            displayMath: [ ["$","$"], ["\\[","\\]"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: false
-        },
-        "HTML-CSS": { linebreaks: { automatic: true } },
-        SVG: { linebreaks: { automatic: true } }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-</body>
+	</body>
 </html>

@@ -246,6 +246,17 @@
           
           
           <li>
+            <a href="/tags/">
+              
+              标签
+              
+              
+            </a>
+          </li>
+          
+          
+          
+          <li>
             <a href="/archive/">
               
               归档
@@ -260,17 +271,6 @@
             <a href="/categories/">
               
               分类
-              
-              
-            </a>
-          </li>
-          
-          
-          
-          <li>
-            <a href="/tags/">
-              
-              标签
               
               
             </a>
@@ -530,7 +530,7 @@
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1724424187446-773af047-6168-4ee7-aaed-dc7066f9d1e0.png" width="1020.8" title="" crop="0,0,1,1" id="u2e584ad6" class="ne-image">
 <ol>
 <li>计算样本 i 到<strong>同簇</strong>其他样本的平均距离$ a_i $，$ a_i $越小样本 i 的簇内不相似度越小，说明样本 i 越应该被聚类到该簇</li>
-<li>计算样本 i 到最近簇$ C_j $的所有样本的平均距离$ b_{ij} $，称样本 i 与最近簇$ C_j $的不相似度，定义为样本 i 的簇间不相似度：$ b_i=min{ b_{i1},b_{i2},…,b_{ik} } $这个值越大，说明样本 i 越不属于其他簇</li>
+<li>计算样本 i 到最近簇$ C_j $的所有样本的平均距离$ b_{ij} $，称样本 i 与最近簇$ C_j $的不相似度，定义为样本 i 的簇间不相似度：$ b_i=min\{ b_{i1},b_{i2},...,b_{ik} \} $这个值越大，说明样本 i 越不属于其他簇</li>
 <li>求出所有样本的轮廓系数后再求平均值就得到了平均轮廓系数</li>
 </ol>
 <p>平均轮廓系数的取值范围[-1,1]，系数越大，聚类效果越好</p>
@@ -616,7 +616,7 @@
 </ol>
 <h3 id="5-2-K-means">5.2 K-means++</h3>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1725264912534-dc15a259-3669-48ec-bd04-f81fd2ea8ca8.png" width="497.6" title="" crop="0,0,1,1" id="u3780eabd" class="ne-image">
-<p>其中：$ \sum_{x∈X}D(x)^2=1^2+2^2+1^2+2… $为了方便表示，将其记为A</p>
+<p>其中：$ \sum_{x∈X}D(x)^2=1^2+2^2+1^2+2...... $为了方便表示，将其记为A</p>
 <p>$ D(x)^2 $为x到聚类中心的距离的平方</p>
 <p>P为概率，对于每个点x，其被选择为下一个聚类中心的概率为P</p>
 <p>如：</p>
@@ -1081,6 +1081,20 @@
 
 
 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      processEscapes: true
+    },
+    'HTML-CSS': { linebreaks: { automatic: true } },
+    SVG: { linebreaks: { automatic: true } }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
 
 
 
@@ -1458,23 +1472,5 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 
 
 		
-	<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            displayMath: [ ["$","$"], ["\\[","\\]"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: false
-        },
-        "HTML-CSS": { linebreaks: { automatic: true } },
-        SVG: { linebreaks: { automatic: true } }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-</body>
+	</body>
 </html>

@@ -246,6 +246,17 @@
           
           
           <li>
+            <a href="/tags/">
+              
+              标签
+              
+              
+            </a>
+          </li>
+          
+          
+          
+          <li>
             <a href="/archive/">
               
               归档
@@ -260,17 +271,6 @@
             <a href="/categories/">
               
               分类
-              
-              
-            </a>
-          </li>
-          
-          
-          
-          <li>
-            <a href="/tags/">
-              
-              标签
               
               
             </a>
@@ -482,13 +482,13 @@
 <p>1、选择模型：</p>
 <p>选择二项分布，假如抛硬币，7次正面，3次反面，使用正面概率为p作为模型参数。</p>
 <p>2、构建似然函数：</p>
-<p>$ L§=p^7(1-p)^3 $</p>
+<p>$ L(p)=p^7(1-p)^3 $</p>
 <p>3、最大化似然函数：</p>
-<p>通常我们会取对数简化计算，得到对数似然函数：$ \log L§ = 7\log§+3\log(1-p) $，然后对p求导，令式子为0，解出p的最大化点：$ \frac{d}{dx}\log L§=\frac{7}{p}-\frac{3}{1-p}=0 $</p>
+<p>通常我们会取对数简化计算，得到对数似然函数：$ \log L(p) = 7\log(p)+3\log(1-p) $，然后对p求导，令式子为0，解出p的最大化点：$ \frac{d}{dx}\log L(p)=\frac{7}{p}-\frac{3}{1-p}=0 $</p>
 <blockquote>
 <p>注：此处默认log以e为底</p>
 </blockquote>
-<p>4、解出$ ^p=0.7 $</p>
+<p>4、解出$ \^p=0.7 $</p>
 <blockquote>
 <p><strong>提示：</strong><br>
 取对数的原因是为了方便计算，将乘法变成了加法，求导也方便，且不影响最后结果的单调性</p>
@@ -530,8 +530,8 @@ $$ P2=(2+3)/10=0.5 $$</p>
 <p>先给P1，P2一个初始值，这里给个$ P1=0.2，P2=0.7 $</p>
 <p>看第一轮的概率：</p>
 <ul>
-<li>如果是硬币1，则得出3正2反的概率为：$ 0.2<em>0.2</em>0.2<em>0.8</em>0.8=0.00512 $</li>
-<li>如果是硬币2，则得出3正2反的概率为：$ 0.7<em>0.7</em>0.7<em>0.3</em>0.3=0.03087 $</li>
+<li>如果是硬币1，则得出3正2反的概率为：$ 0.2*0.2*0.2*0.8*0.8=0.00512 $</li>
+<li>如果是硬币2，则得出3正2反的概率为：$ 0.7*0.7*0.7*0.3*0.3=0.03087 $</li>
 </ul>
 <p>依次求出其他轮的概率：</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1727356029967-49f840b8-623b-4ce5-a214-24f4bfe911ba.png" width="1041.6" title="" crop="0,0,1,1" id="u5348e819" class="ne-image">  
@@ -552,7 +552,7 @@ $$ P2=(2+3)/10=0.5 $$</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1727575141759-eabb0465-155d-4939-8c17-703800bfed23.png" width="1040" title="" crop="0,0,1,1" id="u953fde0b" class="ne-image">
 <p>这时，我们只说有0.14的概率是硬币1，有0.86的概率是硬币2，这一步实际上是估计了z的概率分布，这步被称为E步。结合下表，按照期望最大似然概率来估计P1和P2：</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1727575433979-11b1195c-cdd5-4a95-bf93-9d6c9e24da9d.png" width="1036.8" title="" crop="0,0,1,1" id="u520e95b5" class="ne-image">
-<p>如P1，第一轮的3正2反相当于：$ 0.14<em>3=0.42 正，0.14</em>2=0.28反 $</p>
+<p>如P1，第一轮的3正2反相当于：$ 0.14*3=0.42 正，0.14*2=0.28反 $</p>
 <p>依次算出剩下的：</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1727575531738-97ea6137-61f7-4678-9dd9-47d4f17060d3.png" width="1040" title="" crop="0,0,1,1" id="u4d779933" class="ne-image">
 <p>$ P1=4.22/(4.22+7.98)=0.35 $，可以看出新出的P1更加接近0.4</p>
@@ -859,6 +859,20 @@ $$ P2=(2+3)/10=0.5 $$</p>
   
 
 
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      processEscapes: true
+    },
+    'HTML-CSS': { linebreaks: { automatic: true } },
+    SVG: { linebreaks: { automatic: true } }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -1237,23 +1251,5 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 
 
 		
-	<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            displayMath: [ ["$","$"], ["\\[","\\]"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: false
-        },
-        "HTML-CSS": { linebreaks: { automatic: true } },
-        SVG: { linebreaks: { automatic: true } }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-</body>
+	</body>
 </html>

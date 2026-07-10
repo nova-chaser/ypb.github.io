@@ -246,6 +246,17 @@
           
           
           <li>
+            <a href="/tags/">
+              
+              标签
+              
+              
+            </a>
+          </li>
+          
+          
+          
+          <li>
             <a href="/archive/">
               
               归档
@@ -260,17 +271,6 @@
             <a href="/categories/">
               
               分类
-              
-              
-            </a>
-          </li>
-          
-          
-          
-          <li>
-            <a href="/tags/">
-              
-              标签
               
               
             </a>
@@ -659,7 +659,7 @@
 <li>初始化$ f_0(x) = 0 $</li>
 <li>对m=1,2，…，M
 <ol>
-<li>计算残差$ r_{mi}=y_i-f_{m-1}(x),i=1,2,…,N $</li>
+<li>计算残差$ r_{mi}=y_i-f_{m-1}(x),i=1,2,...,N $</li>
 <li>拟合残差$ r_{mi} $学习一个回归树，得到$ h_m(x)<br>
 $</li>
 <li>更新$ f_m(x)=f_{m-1}+h_m(x) $</li>
@@ -698,7 +698,7 @@ $</li>
 <li>对m=1,2,…,M有：
 <ol>
 <li>对每个样本i=1,2,…,N，计算负梯度，即残差：<img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1723949414336-af20d08b-fe61-4bd6-8018-b0ba0931b5fd.png" width="337.8000183105469" title="" crop="0,0,1,1" id="uf1093d9a" class="ne-image"></li>
-<li>将上步得到的残差作为样本新的真实值，并将数据$ (x_i,r_{im}),i=1,2,…,N $作为下棵树的训练数据，得到一棵新的回归树$ f_m(x) $其对应的叶子节点区域为$ R_{jm},i=1,2,…,J $。其中J为回归树t的叶子节点的个数。</li>
+<li>将上步得到的残差作为样本新的真实值，并将数据$ (x_i,r_{im}),i=1,2,...,N $作为下棵树的训练数据，得到一棵新的回归树$ f_m(x) $其对应的叶子节点区域为$ R_{jm},i=1,2,...,J $。其中J为回归树t的叶子节点的个数。</li>
 <li>对叶子区域 j=1,2,…,J 计算最佳拟合值<img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1723950712895-da462b3c-f09a-4d59-a5fd-d11b5fe265b3.png" width="406.6000061035156" title="" crop="0,0,1,1" id="uf9684b9f" class="ne-image"></li>
 </ol>
 </li>
@@ -1089,6 +1089,20 @@ $</p>
 
 
 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      processEscapes: true
+    },
+    'HTML-CSS': { linebreaks: { automatic: true } },
+    SVG: { linebreaks: { automatic: true } }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
 
 
 
@@ -1466,23 +1480,5 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 
 
 		
-	<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            displayMath: [ ["$","$"], ["\\[","\\]"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: false
-        },
-        "HTML-CSS": { linebreaks: { automatic: true } },
-        SVG: { linebreaks: { automatic: true } }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-</body>
+	</body>
 </html>

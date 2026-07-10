@@ -246,6 +246,17 @@
           
           
           <li>
+            <a href="/tags/">
+              
+              标签
+              
+              
+            </a>
+          </li>
+          
+          
+          
+          <li>
             <a href="/archive/">
               
               归档
@@ -260,17 +271,6 @@
             <a href="/categories/">
               
               分类
-              
-              
-            </a>
-          </li>
-          
-          
-          
-          <li>
-            <a href="/tags/">
-              
-              标签
               
               
             </a>
@@ -392,11 +392,11 @@
             <!-- WordCount start -->
             <div class="blank_box"></div>
             <span class="meta">
-              Estimated Reading Time <span class="post-count">15</span> Minutes
+              Estimated Reading Time <span class="post-count">4</span> Minutes
             </span>
             <div class="blank_box"></div>
             <span class="meta">
-              Words <span class="post-count">3.9k</span> In Total
+              Words <span class="post-count">1.3k</span> In Total
             </span>
             <div class="blank_box"></div>
             <!-- WordCount end -->
@@ -523,8 +523,8 @@
 <h2 id="3、SVM算法原理">3、SVM算法原理</h2>
 <h3 id="3-1-定义输入数据">3.1 定义输入数据</h3>
 <p>假设给定一个特征空间上的训练集为：</p>
-<p>$$ T={ (x_1,y_1),(x_2,y_2),…,(x_N,y_N) } $$<br>
-$$ x_i∈R^n,y_i∈{ +1,-1 },i=1,2,…,N $$</p>
+<p>$$ T=\{ (x_1,y_1),(x_2,y_2),...,(x_N,y_N) \} $$<br>
+$$ x_i∈R^n,y_i∈\{ +1,-1 \},i=1,2,...,N $$</p>
 <p>其中$ (x_i,y_i) $<font style="color:rgb(0,0,0);">称为样本点，</font>$ y_i为的标记x_i $<font style="color:rgb(0,0,0);">，x分为正负例</font></p>
 <h3 id="3-2-线性可分支持向量机">3.2 线性可分支持向量机</h3>
 <p>给定上述线性可分训练数据集，通过间隔最大化得到分离平面为$ y(x)=w^TΦ(x)+b $</p>
@@ -560,16 +560,16 @@ $$ x_i∈R^n,y_i∈{ +1,-1 },i=1,2,…,N $$</p>
 <ul>
 <li>$ |w^Tx+b| $是点 x 到超平面的代数距离（可能为负数，故取绝对值）
 <ul>
-<li>$ 若y_i=+1，则有w^Tx_i+b&gt;0 $</li>
-<li>$ 若y_i=-1，则有w^Tx_i+b&lt;0 $</li>
+<li>$ 若y_i=+1，则有w^Tx_i+b>0 $</li>
+<li>$ 若y_i=-1，则有w^Tx_i+b<0 $</li>
 </ul>
 </li>
 <li>$ ||w|| $是法向量的欧几里得范数。</li>
 </ul>
 </blockquote>
-<p>令$$ \begin{cases}<br>
-w^Tx_i+b \geq +1, \quad y_i=+1; \cr<br>
-w^Tx_i+b \leq -1, \quad y_i=-1.<br>
+<p>令$$ \begin{cases}
+    w^Tx_i+b \geq +1, \quad y_i=+1; \cr
+    w^Tx_i+b \leq -1, \quad y_i=-1.
 \end{cases} $$</p>
 <p>如图所示，距离超平面最近的几个训练样本点使上式等号成立，他们被称为“支持向量”</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1727085211686-90992e3a-21e5-4fdf-b65e-92a2be1e00d9.png" width="502.8000183105469" title="" crop="0,0,1,1" id="u050d08a4" class="ne-image">
@@ -719,14 +719,14 @@ $ [<br>
 <li>总的来说就是：
 <ul>
 <li><strong>正确分类且有间隔</strong>：如果样本被正确分类并且距离决策边界至少有一个单位的间隔（即 $ yf(x)≥1 $），损失为0。</li>
-<li><strong>错误分类或不足间隔</strong>：如果样本被错误分类或在决策边界附近（即$  yf(x)&lt;1 $），损失将增加，具体取决于距离决策边界的程度。</li>
+<li><strong>错误分类或不足间隔</strong>：如果样本被错误分类或在决策边界附近（即$  yf(x)<1 $），损失将增加，具体取决于距离决策边界的程度。</li>
 </ul>
 </li>
 </ul>
 </li>
 <li>Logistic损失函数
 <ul>
-<li>损失函数：$ L(y, ^y)= - \frac{1}{N}∑^N_{i=1}[y_i log(^y_i)+(1−y_i)log(1− ^y_i)] $</li>
+<li>损失函数：$ L(y, \^y)= - \frac{1}{N}∑^N_{i=1}[y_i log(\^y_i)+(1−y_i)log(1− \^y_i)] $</li>
 </ul>
 </li>
 </ul>
@@ -1150,6 +1150,20 @@ $</li>
 
 
 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      processEscapes: true
+    },
+    'HTML-CSS': { linebreaks: { automatic: true } },
+    SVG: { linebreaks: { automatic: true } }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
 
 
 
@@ -1527,23 +1541,5 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 
 
 		
-	<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            displayMath: [ ["$","$"], ["\\[","\\]"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: false
-        },
-        "HTML-CSS": { linebreaks: { automatic: true } },
-        SVG: { linebreaks: { automatic: true } }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-</body>
+	</body>
 </html>

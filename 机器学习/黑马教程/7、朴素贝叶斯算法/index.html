@@ -246,6 +246,17 @@
           
           
           <li>
+            <a href="/tags/">
+              
+              标签
+              
+              
+            </a>
+          </li>
+          
+          
+          
+          <li>
             <a href="/archive/">
               
               归档
@@ -260,17 +271,6 @@
             <a href="/categories/">
               
               分类
-              
-              
-            </a>
-          </li>
-          
-          
-          
-          <li>
-            <a href="/tags/">
-              
-              标签
               
               
             </a>
@@ -471,8 +471,8 @@
 <blockquote>
 <p><strong>计算过程：</strong></p>
 <p>$ P(C|Chinese,Chinese,Chinese,Tokyo,Japan)= $</p>
-<p>$ \frac{P(Chinese,Chinese,Chinese,Tokyo,Japan|C)*P©}{P(Chinese,Chinese,Chinese,Tokyo,Japan)}= $</p>
-<p>$ \frac{P(Chinese|C)^3*P(Tokyo|C)*P(Japan|C)<em>P©}{P(Chinese)^3</em>P(Tokyo)*P(Japan)} $</p>
+<p>$ \frac{P(Chinese,Chinese,Chinese,Tokyo,Japan|C)*P(C)}{P(Chinese,Chinese,Chinese,Tokyo,Japan)}= $</p>
+<p>$ \frac{P(Chinese|C)^3*P(Tokyo|C)*P(Japan|C)*P(C)}{P(Chinese)^3*P(Tokyo)*P(Japan)} $</p>
 <p>计算China类的概率：</p>
 <p>$ P(Chinese|C)=\frac{5}{8} $（在是Chinese类别中，Chinese词占比）</p>
 <p>$ P(Tokyo|C)=\frac{0}{8} $</p>
@@ -489,16 +489,16 @@
 <blockquote>
 <p><strong>拉普拉斯平滑后：</strong></p>
 <p>计算China类的概率：</p>
-<p>$ P(Chinese|C)=\frac{5}{8}–&gt;\frac{6}{14} $（分母为8+所有训练样本中Chinese的个数,6）</p>
-<p>$ P(Tokyo|C)=\frac{0}{8}–&gt;\frac{1}{14} $</p>
-<p>$ P(Japan|C)=\frac{0}{8}–&gt;\frac{1}{14} $</p>
+<p>$ P(Chinese|C)=\frac{5}{8}-->\frac{6}{14} $（分母为8+所有训练样本中Chinese的个数,6）</p>
+<p>$ P(Tokyo|C)=\frac{0}{8}-->\frac{1}{14} $</p>
+<p>$ P(Japan|C)=\frac{0}{8}-->\frac{1}{14} $</p>
 <p>$ P(Chinese|C)=\frac{6}{14} $</p>
 <p>$ P(Tokyo|C)=\frac{1}{14} $</p>
 <p>$ P(Japan|C)=\frac{1}{14} $</p>
 <p>不是China类的概率：</p>
-<p>$ P(Chinese|C)=\frac{1}{3}–&gt;\frac{2}{9} $</p>
-<p>$ P(Tokyo|C)=\frac{1}{3}–&gt;\frac{2}{9} $</p>
-<p>$ P(Japan|C)=\frac{1}{3}–&gt;\frac{2}{9} $</p>
+<p>$ P(Chinese|C)=\frac{1}{3}-->\frac{2}{9} $</p>
+<p>$ P(Tokyo|C)=\frac{1}{3}-->\frac{2}{9} $</p>
+<p>$ P(Japan|C)=\frac{1}{3}-->\frac{2}{9} $</p>
 </blockquote>
 <h2 id="3、案例：商品评论情感分析">3、案例：商品评论情感分析</h2>
 <p>API：</p>
@@ -839,6 +839,20 @@
   
 
 
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      processEscapes: true
+    },
+    'HTML-CSS': { linebreaks: { automatic: true } },
+    SVG: { linebreaks: { automatic: true } }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -1217,23 +1231,5 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 
 
 		
-	<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            displayMath: [ ["$","$"], ["\\[","\\]"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: false
-        },
-        "HTML-CSS": { linebreaks: { automatic: true } },
-        SVG: { linebreaks: { automatic: true } }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-</body>
+	</body>
 </html>
