@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Git 学习笔记 · Your Potential Beyond"/>
+  <meta property="og:description" content="从 Git 基础命令（commit、branch、merge）到进阶操作（rebase、cherry-pick、远程仓库），配合 Learn Git Branching 交互式图解，系统梳理 Git 工作流。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -450,14 +482,46 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/工程/">工程</a>
+      
+    </div>
 
+    <h1>Git 学习笔记</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-06-18</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>13 分钟</span>
+        <span><b>字数</b>3.3k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/Git/">Git</a>
+      
+      <a href="/tags/版本控制/">版本控制</a>
+      
+      <a href="/tags/工程工具/">工程工具</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <p><a target="_blank" rel="noopener" href="https://learngitbranching.js.org/?locale=zh_CN">Learn Git Branching</a></p>
 <hr>
 <h2 id="1、基础篇">1、基础篇</h2>
@@ -707,25 +771,25 @@
 <h2 id="some-git-message-specification">some git message specification</h2>
 <img src="https://cdn.nlark.com/yuque/0/2024/jpeg/21443679/1731328291477-ff070354-5a8f-49ec-bc9d-e94477bfedf3.jpeg" width="1080" title="" crop="0,0,1,1" id="ub83091a0" class="ne-image">
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          <li class="previous">
-            <a href="/深度学习/全连接神经网络的回归任务/" data-toggle="tooltip" data-placement="top" title="全连接神经网络的回归任务">&larr; Previous Post</a>
-          </li>
-          
-          
-          <li class="next">
-            <a href="/Agent 学习/知识点学习笔记/" data-toggle="tooltip" data-placement="top" title="Agent 与 MCP 知识点学习笔记">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        <a href="/深度学习/全连接神经网络的回归任务/">
+          <span>← 上一篇</span>
+          <strong>全连接神经网络的回归任务</strong>
+        </a>
+        
+        
+        <a href="/Agent 学习/知识点学习笔记/">
+          <span>下一篇 →</span>
+          <strong>Agent 与 MCP 知识点学习笔记</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -735,13 +799,11 @@
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -777,12 +839,10 @@
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -811,82 +871,24 @@
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
+    <!-- Table of Contents -->
 
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1%E3%80%81%E5%9F%BA%E7%A1%80%E7%AF%87"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1、基础篇</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-1-git-commit"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">1.1 git commit</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-2-git-branch"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">1.2 git branch</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-3-git-merge"><span class="toc-nav-number">1.3.</span> <span class="toc-nav-text">1.3 git merge</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-4-git-rebase"><span class="toc-nav-number">1.4.</span> <span class="toc-nav-text">1.4 git rebase</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2%E3%80%81%E9%AB%98%E7%BA%A7%E7%AF%87"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2、高级篇</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-1-%E5%88%86%E7%A6%BBHEAD"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">2.1 分离HEAD</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-2-%E7%9B%B8%E5%AF%B9%E5%BC%95%E7%94%A8%EF%BC%88-%EF%BC%89"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">2.2 相对引用（^）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-3-%E7%9B%B8%E5%AF%B9%E5%BC%95%E7%94%A8%EF%BC%88-%EF%BC%89"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">2.3 相对引用（~）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-4-%E6%92%A4%E9%94%80%E5%8F%98%E6%9B%B4"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">2.4 撤销变更</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#3%E3%80%81%E7%A7%BB%E5%8A%A8%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">3、移动提交记录</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3-1-git-cherry-pick"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">3.1 git cherry-pick</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3-2-%E4%BA%A4%E4%BA%92%E5%BC%8F-rebase"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">3.2 交互式 rebase</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#4%E3%80%81Git-%E6%8A%80%E5%B7%A7"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">4、Git 技巧</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-1-git-tag"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">4.1 git tag</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-2-Git-Describe"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">4.2 Git Describe</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#5%E3%80%81%E9%AB%98%E7%BA%A7%E6%8A%80%E5%B7%A7"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">5、高级技巧</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-1-%E4%B8%A4%E4%B8%AAparent%E8%8A%82%E7%82%B9"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">5.1 两个parent节点</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#6%E3%80%81%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">6、远程仓库</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-1-clone%E4%B8%8E%E8%BF%9C%E7%A8%8B%E5%88%86%E6%94%AF"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">6.1 clone与远程分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-2-Git-Fetch"><span class="toc-nav-number">6.2.</span> <span class="toc-nav-text">6.2 Git Fetch</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-3-git-pull"><span class="toc-nav-number">6.3.</span> <span class="toc-nav-text">6.3 git pull</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-4-git-push"><span class="toc-nav-number">6.4.</span> <span class="toc-nav-text">6.4 git push</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-5-%E5%8E%86%E5%8F%B2%E5%81%8F%E7%A6%BB"><span class="toc-nav-number">6.5.</span> <span class="toc-nav-text">6.5 历史偏离</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-6-main%E5%88%86%E6%94%AF%E9%94%81%E5%AE%9A"><span class="toc-nav-number">6.6.</span> <span class="toc-nav-text">6.6 main分支锁定</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#7%E3%80%81Git-%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">7、Git 远程仓库高级操作</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-1-%E6%8E%A8%E9%80%81%E4%B8%BB%E5%88%86%E6%94%AF"><span class="toc-nav-number">7.1.</span> <span class="toc-nav-text">7.1 推送主分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-2-%E5%90%88%E5%B9%B6%E8%BF%9C%E7%A8%8B%E5%88%86%E6%94%AF"><span class="toc-nav-number">7.2.</span> <span class="toc-nav-text">7.2 合并远程分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-3-%E8%BF%9C%E7%A8%8B%E8%B7%9F%E8%B8%AA%E5%88%86%E6%94%AF"><span class="toc-nav-number">7.3.</span> <span class="toc-nav-text">7.3 远程跟踪分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-4-Git-Push-%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.4.</span> <span class="toc-nav-text">7.4 Git Push 的参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-5-Git-Push-%E7%9A%84%E5%8F%82%E6%95%B02"><span class="toc-nav-number">7.5.</span> <span class="toc-nav-text">7.5 Git Push 的参数2</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-6-Git-fetch-%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.6.</span> <span class="toc-nav-text">7.6 Git fetch 的参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-7-source-%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.7.</span> <span class="toc-nav-text">7.7 参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-8-Git-pull-%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.8.</span> <span class="toc-nav-text">7.8 Git pull 的参数</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#some-git-message-specification"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">some git message specification</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
-
-
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#Git" title="Git">Git</a>
-            
-            <a class="tag" href="/tags/#版本控制" title="版本控制">版本控制</a>
-            
-            <a class="tag" href="/tags/#工程工具" title="工程工具">工程工具</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
+  <aside id="sidebar" class="ypb-toc-sidebar" aria-label="目录">
+    <div id="toc" class="toc-article">
+      <strong class="toc-title">目录</strong>
+      <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1%E3%80%81%E5%9F%BA%E7%A1%80%E7%AF%87"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1、基础篇</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-1-git-commit"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">1.1 git commit</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-2-git-branch"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">1.2 git branch</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-3-git-merge"><span class="toc-nav-number">1.3.</span> <span class="toc-nav-text">1.3 git merge</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-4-git-rebase"><span class="toc-nav-number">1.4.</span> <span class="toc-nav-text">1.4 git rebase</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2%E3%80%81%E9%AB%98%E7%BA%A7%E7%AF%87"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2、高级篇</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-1-%E5%88%86%E7%A6%BBHEAD"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">2.1 分离HEAD</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-2-%E7%9B%B8%E5%AF%B9%E5%BC%95%E7%94%A8%EF%BC%88-%EF%BC%89"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">2.2 相对引用（^）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-3-%E7%9B%B8%E5%AF%B9%E5%BC%95%E7%94%A8%EF%BC%88-%EF%BC%89"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">2.3 相对引用（~）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-4-%E6%92%A4%E9%94%80%E5%8F%98%E6%9B%B4"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">2.4 撤销变更</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#3%E3%80%81%E7%A7%BB%E5%8A%A8%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">3、移动提交记录</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3-1-git-cherry-pick"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">3.1 git cherry-pick</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3-2-%E4%BA%A4%E4%BA%92%E5%BC%8F-rebase"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">3.2 交互式 rebase</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#4%E3%80%81Git-%E6%8A%80%E5%B7%A7"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">4、Git 技巧</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-1-git-tag"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">4.1 git tag</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-2-Git-Describe"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">4.2 Git Describe</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#5%E3%80%81%E9%AB%98%E7%BA%A7%E6%8A%80%E5%B7%A7"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">5、高级技巧</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-1-%E4%B8%A4%E4%B8%AAparent%E8%8A%82%E7%82%B9"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">5.1 两个parent节点</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#6%E3%80%81%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">6、远程仓库</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-1-clone%E4%B8%8E%E8%BF%9C%E7%A8%8B%E5%88%86%E6%94%AF"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">6.1 clone与远程分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-2-Git-Fetch"><span class="toc-nav-number">6.2.</span> <span class="toc-nav-text">6.2 Git Fetch</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-3-git-pull"><span class="toc-nav-number">6.3.</span> <span class="toc-nav-text">6.3 git pull</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-4-git-push"><span class="toc-nav-number">6.4.</span> <span class="toc-nav-text">6.4 git push</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-5-%E5%8E%86%E5%8F%B2%E5%81%8F%E7%A6%BB"><span class="toc-nav-number">6.5.</span> <span class="toc-nav-text">6.5 历史偏离</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-6-main%E5%88%86%E6%94%AF%E9%94%81%E5%AE%9A"><span class="toc-nav-number">6.6.</span> <span class="toc-nav-text">6.6 main分支锁定</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#7%E3%80%81Git-%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">7、Git 远程仓库高级操作</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-1-%E6%8E%A8%E9%80%81%E4%B8%BB%E5%88%86%E6%94%AF"><span class="toc-nav-number">7.1.</span> <span class="toc-nav-text">7.1 推送主分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-2-%E5%90%88%E5%B9%B6%E8%BF%9C%E7%A8%8B%E5%88%86%E6%94%AF"><span class="toc-nav-number">7.2.</span> <span class="toc-nav-text">7.2 合并远程分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-3-%E8%BF%9C%E7%A8%8B%E8%B7%9F%E8%B8%AA%E5%88%86%E6%94%AF"><span class="toc-nav-number">7.3.</span> <span class="toc-nav-text">7.3 远程跟踪分支</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-4-Git-Push-%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.4.</span> <span class="toc-nav-text">7.4 Git Push 的参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-5-Git-Push-%E7%9A%84%E5%8F%82%E6%95%B02"><span class="toc-nav-number">7.5.</span> <span class="toc-nav-text">7.5 Git Push 的参数2</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-6-Git-fetch-%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.6.</span> <span class="toc-nav-text">7.6 Git fetch 的参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-7-source-%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.7.</span> <span class="toc-nav-text">7.7 参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7-8-Git-pull-%E7%9A%84%E5%8F%82%E6%95%B0"><span class="toc-nav-number">7.8.</span> <span class="toc-nav-text">7.8 Git pull 的参数</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#some-git-message-specification"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">some git message specification</span></a></li></ol>
     </div>
+  </aside>
+
+
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -928,7 +930,6 @@
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 

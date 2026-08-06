@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="聚类算法（KMeans） · Your Potential Beyond"/>
+  <meta property="og:description" content="掌握KMeans聚类算法原理与sklearn实战，从Calinski-Harabasz评估到PCA降维可视化，附用户聚类与商品推荐案例。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -450,14 +482,46 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/机器学习/">机器学习</a>
+      
+    </div>
 
+    <h1>聚类算法（KMeans）</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-06-18</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>15 分钟</span>
+        <span><b>字数</b>4k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/机器学习/">机器学习</a>
+      
+      <a href="/tags/聚类/">聚类</a>
+      
+      <a href="/tags/KMeans/">KMeans</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <h2 id="1、什么是聚类">1、什么是聚类</h2>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1724057052681-ddcb34b9-c48f-49c4-ab21-d46a1cda9ee9.png" width="528.2000122070312" title="" crop="0,0,1,1" id="uc6341a1c" class="ne-image">
 <p>使用不同的聚类准则，产生不同的聚类结果</p>
@@ -779,25 +843,25 @@
 <h3 id="6-6-法选择指导">6.6 法选择指导</h3>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1725700266543-0a0f6711-ce35-4192-bcb4-2383ce339008.png" width="1191.2" title="" crop="0,0,1,1" id="uf17e1854" class="ne-image">
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          <li class="previous">
-            <a href="/机器学习/黑马教程/5、集成学习与随机森林/" data-toggle="tooltip" data-placement="top" title="集成学习与随机森林">&larr; Previous Post</a>
-          </li>
-          
-          
-          <li class="next">
-            <a href="/机器学习/黑马教程/7、朴素贝叶斯算法/" data-toggle="tooltip" data-placement="top" title="朴素贝叶斯算法">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        <a href="/机器学习/黑马教程/5、集成学习与随机森林/">
+          <span>← 上一篇</span>
+          <strong>集成学习与随机森林</strong>
+        </a>
+        
+        
+        <a href="/机器学习/黑马教程/7、朴素贝叶斯算法/">
+          <span>下一篇 →</span>
+          <strong>朴素贝叶斯算法</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -807,13 +871,11 @@
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -849,12 +911,10 @@
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -883,82 +943,24 @@
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
+    <!-- Table of Contents -->
 
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF%E8%81%9A%E7%B1%BB"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1、什么是聚类</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-1-%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">1.1 应用场景</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-2-%E6%A6%82%E5%BF%B5"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">1.2 概念</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2%E3%80%81%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95API"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2、聚类算法API</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#3%E3%80%81%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0%E6%B5%81%E7%A8%8B"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">3、聚类算法实现流程</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3-1-K-means%E8%81%9A%E7%B1%BB%E6%AD%A5%E9%AA%A4"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">3.1 K-means聚类步骤</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#4%E3%80%81%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">4、模型评估</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-1-%E8%AF%AF%E5%B7%AE%E5%B9%B3%E6%96%B9%E5%92%8C%EF%BC%88SSE-the-sum-of-squares-due-to-error%EF%BC%89"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">4.1 误差平方和（SSE\the sum of squares due to error）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-2-%E2%80%9D%E8%82%98%E2%80%9C%E6%96%B9%E6%B3%95%EF%BC%88Elbow-method%EF%BC%89%E2%80%94%E2%80%94K%E5%80%BC%E7%A1%AE%E5%AE%9A"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">4.2 ”肘“方法（Elbow method）——K值确定</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-3-%E8%BD%AE%E5%BB%93%E7%B3%BB%E6%95%B0%E6%B3%95%EF%BC%88Silhouette-Coefficient%EF%BC%89"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">4.3 轮廓系数法（Silhouette Coefficient）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-4-CH%E7%B3%BB%E6%95%B0%EF%BC%88Calinski-Harabasz-Index%EF%BC%89"><span class="toc-nav-number">4.4.</span> <span class="toc-nav-text">4.4 CH系数（Calinski-Harabasz Index）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#5%E3%80%81%E7%AE%97%E6%B3%95%E4%BC%98%E5%8C%96"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">5、算法优化</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-1-Canopy%E7%AE%97%E6%B3%95%E9%85%8D%E5%90%88%E5%88%9D%E5%A7%8B%E8%81%9A%E7%B1%BB"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">5.1 Canopy算法配合初始聚类</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-2-K-means"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">5.2 K-means++</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-3-%E4%BA%8C%E5%88%86-K-means"><span class="toc-nav-number">5.3.</span> <span class="toc-nav-text">5.3 二分 K-means</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-4-K-medoids%EF%BC%88K-%E4%B8%AD%E5%BF%83%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95%EF%BC%89"><span class="toc-nav-number">5.4.</span> <span class="toc-nav-text">5.4 K-medoids（K-中心聚类算法）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-5-%E6%80%BB%E7%BB%93"><span class="toc-nav-number">5.5.</span> <span class="toc-nav-text">5.5 总结</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#6%E3%80%81%E7%89%B9%E5%BE%81%E9%99%8D%E7%BB%B4"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">6、特征降维</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-1-%E5%AE%9A%E4%B9%89"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">6.1 定义</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-2-%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9"><span class="toc-nav-number">6.2.</span> <span class="toc-nav-text">6.2 特征选择</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-3-%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0"><span class="toc-nav-number">6.3.</span> <span class="toc-nav-text">6.3 相关系数</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#6-3-1-%E7%9A%AE%E5%B0%94%E9%80%8A%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0%EF%BC%88Pearson-Correlation-Coefficient%EF%BC%89"><span class="toc-nav-number">6.3.1.</span> <span class="toc-nav-text">6.3.1 皮尔逊相关系数（Pearson Correlation Coefficient）</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#6-3-2-%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0%EF%BC%88Rank-IC%EF%BC%89"><span class="toc-nav-number">6.3.2.</span> <span class="toc-nav-text">6.3.2 斯皮尔曼相关系数（Rank IC）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-4-%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90"><span class="toc-nav-number">6.4.</span> <span class="toc-nav-text">6.4 主成分分析</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-5-%E6%8E%A2%E7%A9%B6%E7%94%A8%E6%88%B7%E5%AF%B9%E7%89%A9%E5%93%81%E7%B1%BB%E5%88%AB%E7%9A%84%E5%96%9C%E5%A5%BD%E7%BB%86%E5%88%86"><span class="toc-nav-number">6.5.</span> <span class="toc-nav-text">6.5 探究用户对物品类别的喜好细分</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-6-%E6%B3%95%E9%80%89%E6%8B%A9%E6%8C%87%E5%AF%BC"><span class="toc-nav-number">6.6.</span> <span class="toc-nav-text">6.6 法选择指导</span></a></li></ol></li></ol>
-        
-        </div>
-      </aside>
-    
-
-
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#机器学习" title="机器学习">机器学习</a>
-            
-            <a class="tag" href="/tags/#聚类" title="聚类">聚类</a>
-            
-            <a class="tag" href="/tags/#KMeans" title="KMeans">KMeans</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
+  <aside id="sidebar" class="ypb-toc-sidebar" aria-label="目录">
+    <div id="toc" class="toc-article">
+      <strong class="toc-title">目录</strong>
+      <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF%E8%81%9A%E7%B1%BB"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1、什么是聚类</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-1-%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">1.1 应用场景</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1-2-%E6%A6%82%E5%BF%B5"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">1.2 概念</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2%E3%80%81%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95API"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2、聚类算法API</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#3%E3%80%81%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0%E6%B5%81%E7%A8%8B"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">3、聚类算法实现流程</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3-1-K-means%E8%81%9A%E7%B1%BB%E6%AD%A5%E9%AA%A4"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">3.1 K-means聚类步骤</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#4%E3%80%81%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">4、模型评估</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-1-%E8%AF%AF%E5%B7%AE%E5%B9%B3%E6%96%B9%E5%92%8C%EF%BC%88SSE-the-sum-of-squares-due-to-error%EF%BC%89"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">4.1 误差平方和（SSE\the sum of squares due to error）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-2-%E2%80%9D%E8%82%98%E2%80%9C%E6%96%B9%E6%B3%95%EF%BC%88Elbow-method%EF%BC%89%E2%80%94%E2%80%94K%E5%80%BC%E7%A1%AE%E5%AE%9A"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">4.2 ”肘“方法（Elbow method）——K值确定</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-3-%E8%BD%AE%E5%BB%93%E7%B3%BB%E6%95%B0%E6%B3%95%EF%BC%88Silhouette-Coefficient%EF%BC%89"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">4.3 轮廓系数法（Silhouette Coefficient）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-4-CH%E7%B3%BB%E6%95%B0%EF%BC%88Calinski-Harabasz-Index%EF%BC%89"><span class="toc-nav-number">4.4.</span> <span class="toc-nav-text">4.4 CH系数（Calinski-Harabasz Index）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#5%E3%80%81%E7%AE%97%E6%B3%95%E4%BC%98%E5%8C%96"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">5、算法优化</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-1-Canopy%E7%AE%97%E6%B3%95%E9%85%8D%E5%90%88%E5%88%9D%E5%A7%8B%E8%81%9A%E7%B1%BB"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">5.1 Canopy算法配合初始聚类</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-2-K-means"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">5.2 K-means++</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-3-%E4%BA%8C%E5%88%86-K-means"><span class="toc-nav-number">5.3.</span> <span class="toc-nav-text">5.3 二分 K-means</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-4-K-medoids%EF%BC%88K-%E4%B8%AD%E5%BF%83%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95%EF%BC%89"><span class="toc-nav-number">5.4.</span> <span class="toc-nav-text">5.4 K-medoids（K-中心聚类算法）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5-5-%E6%80%BB%E7%BB%93"><span class="toc-nav-number">5.5.</span> <span class="toc-nav-text">5.5 总结</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#6%E3%80%81%E7%89%B9%E5%BE%81%E9%99%8D%E7%BB%B4"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">6、特征降维</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-1-%E5%AE%9A%E4%B9%89"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">6.1 定义</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-2-%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9"><span class="toc-nav-number">6.2.</span> <span class="toc-nav-text">6.2 特征选择</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-3-%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0"><span class="toc-nav-number">6.3.</span> <span class="toc-nav-text">6.3 相关系数</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#6-3-1-%E7%9A%AE%E5%B0%94%E9%80%8A%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0%EF%BC%88Pearson-Correlation-Coefficient%EF%BC%89"><span class="toc-nav-number">6.3.1.</span> <span class="toc-nav-text">6.3.1 皮尔逊相关系数（Pearson Correlation Coefficient）</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#6-3-2-%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0%EF%BC%88Rank-IC%EF%BC%89"><span class="toc-nav-number">6.3.2.</span> <span class="toc-nav-text">6.3.2 斯皮尔曼相关系数（Rank IC）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-4-%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90"><span class="toc-nav-number">6.4.</span> <span class="toc-nav-text">6.4 主成分分析</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-5-%E6%8E%A2%E7%A9%B6%E7%94%A8%E6%88%B7%E5%AF%B9%E7%89%A9%E5%93%81%E7%B1%BB%E5%88%AB%E7%9A%84%E5%96%9C%E5%A5%BD%E7%BB%86%E5%88%86"><span class="toc-nav-number">6.5.</span> <span class="toc-nav-text">6.5 探究用户对物品类别的喜好细分</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6-6-%E6%B3%95%E9%80%89%E6%8B%A9%E6%8C%87%E5%AF%BC"><span class="toc-nav-number">6.6.</span> <span class="toc-nav-text">6.6 法选择指导</span></a></li></ol></li></ol>
     </div>
+  </aside>
+
+
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -1000,7 +1002,6 @@
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 

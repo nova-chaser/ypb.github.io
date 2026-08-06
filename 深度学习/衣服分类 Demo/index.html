@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="衣服分类 Demo · Your Potential Beyond"/>
+  <meta property="og:description" content="基于 Fashion-MNIST 数据集实现 CNN 衣服分类任务，涵盖 CSV 图像数据处理、LeNet 风格模型、训练评估与准确率可视化。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -452,31 +484,64 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/深度学习/">深度学习</a>
+      
+    </div>
 
+    <h1>衣服分类 Demo</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-07-10</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>7 分钟</span>
+        <span><b>字数</b>1.6k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/深度学习/">深度学习</a>
+      
+      <a href="/tags/PyTorch/">PyTorch</a>
+      
+      <a href="/tags/CNN/">CNN</a>
+      
+      <a href="/tags/图像分类/">图像分类</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout ypb-reading-layout-no-toc">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">衣服分类 Demo —— 基于 CNN（卷积神经网络）的 10 分类任务</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">数据集：Fashion-MNIST（10 种衣服类型，28×28 灰度图）</span></span><br><span class="line"><span class="string">模型架构：LeNet-5 风格（两个卷积层 + 三个全连接层）</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">核心任务：给定一张 28×28 的衣服图片，判断它是 T恤/裤子/外套/... 中的哪一种</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">知识脉络：</span></span><br><span class="line"><span class="string">  CSV 图片数据 → reshape 成 (N, 1, 28, 28) 张量 → 归一化 /255</span></span><br><span class="line"><span class="string">  → TensorDataset → DataLoader</span></span><br><span class="line"><span class="string">  → CNN(Conv2d + Sigmoid + AvgPool2d × 2) → Flatten → 全连接分类头</span></span><br><span class="line"><span class="string">  → CrossEntropyLoss + Adam → 监控准确率</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">from</span> matplotlib <span class="keyword">import</span> pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">from</span> torch <span class="keyword">import</span> nn</span><br><span class="line"><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> TensorDataset, DataLoader</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"><span class="comment"># 第一部分：加载数据 &amp; 预处理</span></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Fashion-MNIST 以 CSV 格式存储：第一列是标签(0~9)，其余 784 列是像素值(0~255)</span></span><br><span class="line">fashion_mnist_train = pd.read_csv(<span class="string">&#x27;data/fashion-mnist_train.csv&#x27;</span>)</span><br><span class="line">fashion_mnist_test = pd.read_csv(<span class="string">&#x27;data/fashion-mnist_test.csv&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># --- 转换为 PyTorch 张量 ---</span></span><br><span class="line"><span class="comment"># iloc[:, 1:]：取所有行、第 1 列到最后（784 个像素值）</span></span><br><span class="line"><span class="comment"># iloc[:, 0]： 取第 0 列（衣服类别标签，0~9）</span></span><br><span class="line"><span class="comment"># dtype=torch.float32：像素值用浮点数（方便归一化和梯度计算）</span></span><br><span class="line"><span class="comment"># dtype=torch.long：   标签用整数（CrossEntropyLoss 要求 Long 类型）</span></span><br><span class="line"></span><br><span class="line">X_train = torch.tensor(</span><br><span class="line">    fashion_mnist_train.iloc[:, <span class="number">1</span>:].values / <span class="number">255.0</span>,  <span class="comment"># ÷255：把 0~255 像素归一化到 0~1</span></span><br><span class="line">    dtype=torch.float32                               <span class="comment"># 不归一化的话 Sigmoid 会饱和（梯度≈0）</span></span><br><span class="line">).reshape(-<span class="number">1</span>, <span class="number">1</span>, <span class="number">28</span>, <span class="number">28</span>)  <span class="comment"># reshape: (样本数, 784) → (样本数, 通道数=1, 高=28, 宽=28)</span></span><br><span class="line"><span class="comment"># 1 通道 = 灰度图（RGB 是 3 通道）</span></span><br><span class="line"></span><br><span class="line">y_train = torch.tensor(</span><br><span class="line">    fashion_mnist_train.iloc[:, <span class="number">0</span>].values,</span><br><span class="line">    dtype=torch.long  <span class="comment"># CrossEntropyLoss 要求标签是 Long 类型（int64）</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">X_test = torch.tensor(</span><br><span class="line">    fashion_mnist_test.iloc[:, <span class="number">1</span>:].values / <span class="number">255.0</span>,</span><br><span class="line">    dtype=torch.float32</span><br><span class="line">).reshape(-<span class="number">1</span>, <span class="number">1</span>, <span class="number">28</span>, <span class="number">28</span>)</span><br><span class="line"></span><br><span class="line">y_test = torch.tensor(</span><br><span class="line">    fashion_mnist_test.iloc[:, <span class="number">0</span>].values,</span><br><span class="line">    dtype=torch.long</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可视化一张图片（调试用）</span></span><br><span class="line"><span class="comment"># plt.imshow(X_train[0, 0, :, :], cmap=&#x27;gray&#x27;)  # imshow 需要 (H, W)，所以去掉通道维</span></span><br><span class="line"><span class="comment"># plt.show()</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># --- 构建数据集 ---</span></span><br><span class="line"><span class="comment"># TensorDataset 把图片张量和标签张量打包成 (X, y) 对</span></span><br><span class="line">train_dataset = TensorDataset(X_train, y_train)</span><br><span class="line">test_dataset = TensorDataset(X_test, y_test)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"><span class="comment"># 第二部分：搭建 CNN 模型（LeNet-5 风格）</span></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"></span><br><span class="line">model = nn.Sequential(</span><br><span class="line">    <span class="comment"># ==================== 卷积块 1 ====================</span></span><br><span class="line">    <span class="comment"># Conv2d: 用 6 个 5×5 的卷积核扫描图片，提取底层特征（边缘、纹理、颜色区域）</span></span><br><span class="line">    <span class="comment"># 参数：输入 1 通道(灰度)，输出 6 通道(6 种特征图)，卷积核 5×5</span></span><br><span class="line">    <span class="comment"># padding=2：在图片四周补 2 圈 0，让输出尺寸和输入保持一致</span></span><br><span class="line">    <span class="comment"># 尺寸计算：(28 + 2×2 - 5) / 1 + 1 = 28 ✓</span></span><br><span class="line">    nn.Conv2d(<span class="number">1</span>, <span class="number">6</span>, kernel_size=<span class="number">5</span>, padding=<span class="number">2</span>),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Sigmoid 激活函数：把特征值压缩到 (0, 1)，引入非线性</span></span><br><span class="line">    <span class="comment"># 注意：Sigmoid 容易饱和（输入绝对值 &gt; 5 时梯度 ≈ 0），现代 CNN 都用 ReLU</span></span><br><span class="line">    nn.Sigmoid(),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># AvgPool2d: 2×2 窗口取平均值，把 28×28 降采样到 14×14</span></span><br><span class="line">    <span class="comment"># 作用：① 减少计算量 ② 让特征对位置的小偏移不敏感（平移不变性）</span></span><br><span class="line">    nn.AvgPool2d(kernel_size=<span class="number">2</span>, stride=<span class="number">2</span>),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># ==================== 卷积块 2 ====================</span></span><br><span class="line">    <span class="comment"># 6 通道 → 16 通道，卷积核 5×5（没有 padding，尺寸会缩小）</span></span><br><span class="line">    <span class="comment"># 尺寸计算：(14 - 5) / 1 + 1 = 10</span></span><br><span class="line">    nn.Conv2d(<span class="number">6</span>, <span class="number">16</span>, kernel_size=<span class="number">5</span>),</span><br><span class="line"></span><br><span class="line">    nn.Sigmoid(),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 10×10 → 5×5</span></span><br><span class="line">    nn.AvgPool2d(kernel_size=<span class="number">2</span>, stride=<span class="number">2</span>),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># ==================== 分类头 ====================</span></span><br><span class="line">    <span class="comment"># Flatten：把 (16, 5, 5) 的 3D 特征图展平成 (400,) 的 1D 向量</span></span><br><span class="line">    nn.Flatten(),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 全连接层 1：400 → 120</span></span><br><span class="line">    nn.Linear(<span class="number">16</span> * <span class="number">5</span> * <span class="number">5</span>, <span class="number">120</span>),  <span class="comment"># 16*5*5=400，写成算式比写死 400 更可读</span></span><br><span class="line">    nn.Sigmoid(),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 全连接层 2：120 → 84</span></span><br><span class="line">    nn.Linear(<span class="number">120</span>, <span class="number">84</span>),</span><br><span class="line">    nn.Sigmoid(),</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 输出层：84 → 10（10 个类别的得分/logits）</span></span><br><span class="line">    nn.Linear(<span class="number">84</span>, <span class="number">10</span>)</span><br><span class="line">    <span class="comment"># 注意：最后一层没有 Sigmoid！CrossEntropyLoss 内部包含 Softmax</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看各层输出的形状是否符合预期（调试 CNN 的标准操作）</span></span><br><span class="line"><span class="comment"># 取消注释来验证模型结构是否正确：</span></span><br><span class="line"><span class="comment"># X = torch.rand(size=(1, 1, 28, 28), dtype=torch.float32)</span></span><br><span class="line"><span class="comment"># for layer in model:</span></span><br><span class="line"><span class="comment">#     X = layer(X)</span></span><br><span class="line"><span class="comment">#     print(layer.__class__.__name__, &#x27;output shape: \t&#x27;, X.shape)</span></span><br><span class="line"><span class="comment"># 预期输出：</span></span><br><span class="line"><span class="comment"># Conv2d    → [1, 6, 28, 28]</span></span><br><span class="line"><span class="comment"># Sigmoid   → [1, 6, 28, 28]</span></span><br><span class="line"><span class="comment"># AvgPool2d → [1, 6, 14, 14]</span></span><br><span class="line"><span class="comment"># Conv2d    → [1, 16, 10, 10]</span></span><br><span class="line"><span class="comment"># Sigmoid   → [1, 16, 10, 10]</span></span><br><span class="line"><span class="comment"># AvgPool2d → [1, 16, 5, 5]</span></span><br><span class="line"><span class="comment"># Flatten   → [1, 400]</span></span><br><span class="line"><span class="comment"># Linear    → [1, 120]</span></span><br><span class="line"><span class="comment"># Sigmoid   → [1, 120]</span></span><br><span class="line"><span class="comment"># Linear    → [1, 84]</span></span><br><span class="line"><span class="comment"># Sigmoid   → [1, 84]</span></span><br><span class="line"><span class="comment"># Linear    → [1, 10]</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"><span class="comment"># 第三部分：模型训练</span></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">train</span>(<span class="params">model, train_dataset, test_dataset, lr, epoch_num, batch_size, device</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    标准训练循环，额外追踪了准确率（分类任务最重要的指标）。</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    output.max(1) 的含义：</span></span><br><span class="line"><span class="string">      output 形状 (batch, 10)，每行 10 个分数（10 个类别的得分）</span></span><br><span class="line"><span class="string">      .max(1) 返回 (最大值, 最大值的索引)，索引就是预测的类别</span></span><br><span class="line"><span class="string">      例如 output[0] = [0.1, 0.3, 8.2, ...] → max = (8.2, 2) → 预测为类别 2</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- 权重初始化 ---</span></span><br><span class="line">    <span class="comment"># 同时对 Linear 和 Conv2d 做 Xavier 初始化</span></span><br><span class="line">    <span class="comment"># Xavier 适合 Sigmoid/Tanh 激活——这里刚好匹配</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">init_weights</span>(<span class="params">layer</span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">isinstance</span>(layer, nn.Linear) <span class="keyword">or</span> <span class="built_in">isinstance</span>(layer, nn.Conv2d):</span><br><span class="line">            nn.init.xavier_uniform_(layer.weight)  <span class="comment"># 均匀分布版 Xavier</span></span><br><span class="line"></span><br><span class="line">    model.apply(init_weights)       <span class="comment"># 递归初始化所有层</span></span><br><span class="line">    model.to(device)                 <span class="comment"># 搬到 GPU</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># CrossEntropyLoss = Softmax + NLLLoss</span></span><br><span class="line">    <span class="comment"># 输入：模型输出的 logits（未经 Softmax 的原始分数），形状 (batch, num_classes)</span></span><br><span class="line">    <span class="comment"># 标签：整数类别编号，形状 (batch,)</span></span><br><span class="line">    loss_fn = nn.CrossEntropyLoss()</span><br><span class="line">    optimizer = torch.optim.Adam(model.parameters(), lr=lr)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="built_in">range</span>(epoch_num):</span><br><span class="line">        <span class="comment"># ==================== 训练阶段 ====================</span></span><br><span class="line">        train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=<span class="literal">True</span>)</span><br><span class="line">        loss_accumulate = <span class="number">0</span>          <span class="comment"># 累加损失，最后除以 batch 数得到平均</span></span><br><span class="line">        train_correct_accumulate = <span class="number">0</span>  <span class="comment"># 累加预测正确的样本数</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span> batch_count, (X, y) <span class="keyword">in</span> <span class="built_in">enumerate</span>(train_loader):</span><br><span class="line">            X, y = X.to(device), y.to(device)</span><br><span class="line"></span><br><span class="line">            output = model(X)                                   <span class="comment"># 前向传播</span></span><br><span class="line">            loss_value = loss_fn(output, y)                      <span class="comment"># 计算交叉熵损失</span></span><br><span class="line">            optimizer.zero_grad()                                <span class="comment"># 清空梯度</span></span><br><span class="line">            loss_value.backward()                                <span class="comment"># 反向传播求梯度</span></span><br><span class="line">            optimizer.step()                                     <span class="comment"># 更新参数</span></span><br><span class="line"></span><br><span class="line">            loss_accumulate += loss_value.item()                 <span class="comment"># 累加损失</span></span><br><span class="line">            _, pred = output.<span class="built_in">max</span>(<span class="number">1</span>)                              <span class="comment"># 取每行最大分数的索引作为预测类别</span></span><br><span class="line">            train_correct_accumulate += pred.eq(y).<span class="built_in">sum</span>()         <span class="comment"># 和真实标签比较，统计正确数量</span></span><br><span class="line"></span><br><span class="line">            <span class="comment"># 进度条</span></span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;\repoch:<span class="subst">&#123;epoch:<span class="number">0</span>&gt;<span class="number">2</span>&#125;</span>[<span class="subst">&#123;<span class="string">&#x27;=&#x27;</span> * (<span class="built_in">int</span>((batch_count + <span class="number">1</span>) / <span class="built_in">len</span>(train_loader) * <span class="number">50</span>)):&lt;<span class="number">50</span>&#125;</span>]&quot;</span>, end=<span class="string">&quot;&quot;</span>)</span><br><span class="line"></span><br><span class="line">        this_loss = loss_accumulate / <span class="built_in">len</span>(train_loader)                           <span class="comment"># 平均训练损失</span></span><br><span class="line">        this_train_acc = train_correct_accumulate / <span class="built_in">len</span>(train_dataset)            <span class="comment"># 训练准确率</span></span><br><span class="line"></span><br><span class="line">        <span class="comment"># ==================== 验证阶段 ====================</span></span><br><span class="line">        model.<span class="built_in">eval</span>()  <span class="comment"># 评估模式</span></span><br><span class="line">        test_loader = DataLoader(dataset=test_dataset, batch_size=batch_size, shuffle=<span class="literal">True</span>)</span><br><span class="line">        test_loss_accumulate = <span class="number">0</span></span><br><span class="line">        test_correct_accumulate = <span class="number">0</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">with</span> torch.no_grad():  <span class="comment"># 关闭梯度计算</span></span><br><span class="line">            <span class="keyword">for</span> X, y <span class="keyword">in</span> test_loader:</span><br><span class="line">                X, y = X.to(device), y.to(device)</span><br><span class="line">                output = model(X)</span><br><span class="line">                test_loss_value = loss_fn(output, y)                        <span class="comment"># 计算验证损失</span></span><br><span class="line">                test_loss_accumulate += test_loss_value.item()              <span class="comment"># 累加验证损失</span></span><br><span class="line">                _, pred = output.<span class="built_in">max</span>(<span class="number">1</span>)                                     <span class="comment"># 取预测类别</span></span><br><span class="line">                test_correct_accumulate += pred.eq(y).<span class="built_in">sum</span>()                 <span class="comment"># 统计正确数</span></span><br><span class="line"></span><br><span class="line">        this_test_loss = test_loss_accumulate / <span class="built_in">len</span>(test_loader)             <span class="comment"># 平均验证损失</span></span><br><span class="line">        this_test_acc = test_correct_accumulate / <span class="built_in">len</span>(test_dataset)           <span class="comment"># 验证准确率</span></span><br><span class="line">        model.train()  <span class="comment"># ⚠️ 切回训练模式！不然下一轮 Dropout/BN 不工作</span></span><br><span class="line"></span><br><span class="line">        <span class="comment"># 四个指标一起看：训练 loss ↓ + 验证 loss ↓ + 训练 acc ↑ + 验证 acc ↑ = 健康训练</span></span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot; loss:<span class="subst">&#123;this_loss:<span class="number">.6</span>f&#125;</span>, train_acc:<span class="subst">&#123;this_train_acc:<span class="number">.6</span>f&#125;</span>, &quot;</span></span><br><span class="line">              <span class="string">f&quot;test_loss:<span class="subst">&#123;this_test_loss:<span class="number">.6</span>f&#125;</span>, test_acc:<span class="subst">&#123;this_test_acc:<span class="number">.6</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"><span class="comment"># 第四部分：开始训练</span></span><br><span class="line"><span class="comment"># ============================================================</span></span><br><span class="line"></span><br><span class="line">device = torch.device(<span class="string">&quot;cuda&quot;</span> <span class="keyword">if</span> torch.cuda.is_available() <span class="keyword">else</span> <span class="string">&quot;cpu&quot;</span>)</span><br><span class="line">train(model, train_dataset, test_dataset,</span><br><span class="line">      lr=<span class="number">0.01</span>,          <span class="comment"># 学习率</span></span><br><span class="line">      epoch_num=<span class="number">200</span>,    <span class="comment"># 训练轮数</span></span><br><span class="line">      batch_size=<span class="number">64</span>,    <span class="comment"># 批次大小</span></span><br><span class="line">      device=device)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 训练完成后观察输出：</span></span><br><span class="line"><span class="comment">#   ✅ train_acc 和 test_acc 都上升到 0.85+ → 模型在正常学习</span></span><br><span class="line"><span class="comment">#   ✅ test_loss 和 train_loss 都下降 → 没有过拟合</span></span><br><span class="line"><span class="comment">#   ⚠️ train_acc 很高(0.95+)但 test_acc 停滞(0.85) → 过拟合，加大 Dropout 或减少 epoch</span></span><br></pre></td></tr></table></figure>
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          
-          <li class="next">
-            <a href="/深度学习/简单神经网络反向传播推导/" data-toggle="tooltip" data-placement="top" title="简单神经网络反向传播推导">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        
+        <a href="/深度学习/简单神经网络反向传播推导/">
+          <span>下一篇 →</span>
+          <strong>简单神经网络反向传播推导</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -486,13 +551,11 @@
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -528,12 +591,10 @@
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -562,84 +623,17 @@
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
-
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="nav">none</ol>
-        
-        </div>
-      </aside>
-    
+    <!-- Table of Contents -->
 
 
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#深度学习" title="深度学习">深度学习</a>
-            
-            <a class="tag" href="/tags/#PyTorch" title="PyTorch">PyTorch</a>
-            
-            <a class="tag" href="/tags/#CNN" title="CNN">CNN</a>
-            
-            <a class="tag" href="/tags/#图像分类" title="图像分类">图像分类</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
-    </div>
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -681,7 +675,6 @@
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 

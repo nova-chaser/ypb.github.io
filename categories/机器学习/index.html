@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Your Potential Beyond"/>
+  <meta property="og:description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-index-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -414,665 +446,101 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Main Content -->
-<div class="container">
-  <div class="row">
-    
+		
 
-    <!-- USE SIDEBAR -->
-    <!-- Post Container -->
-    <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-8 col-md-offset-1
-                col-sm-12
-                col-xs-12
-                post-container
-            ">
-
-      <!-- Main Content -->
-<div class="container">
-  <div class="row">
-    <div class="col-lg-8 col-lg-offset-0 col-md-10 col-md-offset-1">
-      <!-- 归档列表 -->
-
-      
-
-      <!-- 归档列表 -->
-      
-      <div class="one-tag-list">
-        <span class="fa fa-calendar-times-o listing-seperator" id="2026">
-          <span class="tag-text">2026</span>
-        </span>
-        <ul>
-          
-          <li>
-            07-10
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/深度学习/衣服分类 Demo/" style="color: #0085a1">
-              <span>
-                衣服分类 Demo
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            07-10
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/深度学习/简单神经网络反向传播推导/" style="color: #0085a1">
-              <span>
-                简单神经网络反向传播推导
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            07-10
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/深度学习/简单神经网络/" style="color: #0085a1">
-              <span>
-                简单神经网络
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            07-10
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/深度学习/古诗生成 Demo/" style="color: #0085a1">
-              <span>
-                古诗生成 Demo
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            07-10
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/深度学习/全连接神经网络的回归任务/" style="color: #0085a1">
-              <span>
-                全连接神经网络的回归任务
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/工程/Git/" style="color: #0085a1">
-              <span>
-                Git 学习笔记
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/Agent 学习/知识点学习笔记/" style="color: #0085a1">
-              <span>
-                Agent 与 MCP 知识点学习笔记
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/3、逻辑回归与分类评估/" style="color: #0085a1">
-              <span>
-                逻辑回归与分类评估
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/4、决策树算法/" style="color: #0085a1">
-              <span>
-                决策树算法
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/5、集成学习与随机森林/" style="color: #0085a1">
-              <span>
-                集成学习与随机森林
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/6、聚类算法(KMeans)/" style="color: #0085a1">
-              <span>
-                聚类算法（KMeans）
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/7、朴素贝叶斯算法/" style="color: #0085a1">
-              <span>
-                朴素贝叶斯算法
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/8、支持向量机(SVM)/" style="color: #0085a1">
-              <span>
-                支持向量机（SVM）
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/10、马尔科夫链/" style="color: #0085a1">
-              <span>
-                马尔科夫链
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/9、EM算法/" style="color: #0085a1">
-              <span>
-                EM算法
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/2、线性回归与梯度下降/" style="color: #0085a1">
-              <span>
-                线性回归与梯度下降
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/黑马教程/1、K-近邻算法(KNN)/" style="color: #0085a1">
-              <span>
-                K-近邻算法（KNN）
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/吴恩达课程/第三部分：无监督学习 推荐系统、强化学习/" style="color: #0085a1">
-              <span>
-                第三部分：无监督学习 推荐系统、强化学习
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-18
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/吴恩达课程/第二部分：高级学习算法/" style="color: #0085a1">
-              <span>
-                第二部分：高级学习算法
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-          <li>
-            06-17
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="/机器学习/吴恩达课程/第一部分：监督机器学习 回归与分类/" style="color: #0085a1">
-              <span>
-                第一部分：监督机器学习 回归与分类
-                
-                -- 
-                
-              </span>
-            </a>
-          </li>
-          
-        </ul>
+<main class="ypb-directory-page">
+  <header class="ypb-directory-hero">
+    <div class="ypb-grid">
+      <span>03 / CATEGORY</span>
+      <div>
+        <h1>机器学习</h1>
+        <p>查看「机器学习」分类下的全部学习记录。</p>
       </div>
-      
+      <strong>10<small>篇内容</small></strong>
     </div>
-  </div>
-</div>
+  </header>
 
-
-      <!-- 如果开启评论功能 -->
+  <section class="ypb-directory-content">
+    <div class="ypb-grid ypb-archive-rows">
       
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/3、逻辑回归与分类评估/">
+        <span>01</span>
+        <time>2026.06.18</time>
+        <strong>逻辑回归与分类评估</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/4、决策树算法/">
+        <span>02</span>
+        <time>2026.06.18</time>
+        <strong>决策树算法</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/5、集成学习与随机森林/">
+        <span>03</span>
+        <time>2026.06.18</time>
+        <strong>集成学习与随机森林</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/6、聚类算法(KMeans)/">
+        <span>04</span>
+        <time>2026.06.18</time>
+        <strong>聚类算法（KMeans）</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/7、朴素贝叶斯算法/">
+        <span>05</span>
+        <time>2026.06.18</time>
+        <strong>朴素贝叶斯算法</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/8、支持向量机(SVM)/">
+        <span>06</span>
+        <time>2026.06.18</time>
+        <strong>支持向量机（SVM）</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/10、马尔科夫链/">
+        <span>07</span>
+        <time>2026.06.18</time>
+        <strong>马尔科夫链</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/9、EM算法/">
+        <span>08</span>
+        <time>2026.06.18</time>
+        <strong>EM算法</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/2、线性回归与梯度下降/">
+        <span>09</span>
+        <time>2026.06.18</time>
+        <strong>线性回归与梯度下降</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+      <a class="ypb-archive-row" href="/机器学习/黑马教程/1、K-近邻算法(KNN)/">
+        <span>10</span>
+        <time>2026.06.18</time>
+        <strong>K-近邻算法（KNN）</strong>
+        <em>阅读 ↗</em>
+      </a>
+      
+
+      <nav class="ypb-directory-pagination" aria-label="内容分页">
+        
+        <a href="/categories/机器学习/archives/2/">下一页 →</a>
+      </nav>
     </div>
-
-    <!-- Sidebar Container -->
-<div class="
-    col-lg-3 col-lg-offset-0
-    col-md-3 col-md-offset-0
-    col-sm-12
-    col-xs-12
-    sidebar-container
-">
-    
-        <!-- Visitors -->
-<h5><a href="/">来访者</a></h5>
-
-<div class="widget">
-  <span>
-    Viewed <b><i><span id="busuanzi_value_site_pv"><i class="fa fa-spinner fa-spin"></i></span></i></b> Times
-  </span>
-  <br />
-  <span>
-    <b><i><span id="busuanzi_value_site_uv"><i class="fa fa-spinner fa-spin"></i></span></i></b> Visitors In Total
-  </span>
-</div>
-
-
-        <hr>
-    
-        <!-- Featured Tags -->
-
-<section>
-  <h5><a href="/tags/">特色标签</a></h5>
-  <div class="tags">
-    
-    
-    <a href="/tags/#Agent" title="Agent" rel="1">Agent</a>
-    
-    
-    
-    <a href="/tags/#MCP" title="MCP" rel="1">MCP</a>
-    
-    
-    
-    <a href="/tags/#LLM" title="LLM" rel="1">LLM</a>
-    
-    
-    
-    <a href="/tags/#AI" title="AI" rel="1">AI</a>
-    
-    
-    
-    <a href="/tags/#深度学习" title="深度学习" rel="6">深度学习</a>
-    
-    
-    
-    <a href="/tags/#PyTorch" title="PyTorch" rel="3">PyTorch</a>
-    
-    
-    
-    <a href="/tags/#全连接神经网络" title="全连接神经网络" rel="1">全连接神经网络</a>
-    
-    
-    
-    <a href="/tags/#回归任务" title="回归任务" rel="1">回归任务</a>
-    
-    
-    
-    <a href="/tags/#RNN" title="RNN" rel="1">RNN</a>
-    
-    
-    
-    <a href="/tags/#自然语言处理" title="自然语言处理" rel="1">自然语言处理</a>
-    
-    
-    
-    <a href="/tags/#NumPy" title="NumPy" rel="1">NumPy</a>
-    
-    
-    
-    <a href="/tags/#神经网络" title="神经网络" rel="3">神经网络</a>
-    
-    
-    
-    <a href="/tags/#反向传播" title="反向传播" rel="2">反向传播</a>
-    
-    
-    
-    <a href="/tags/#Git" title="Git" rel="1">Git</a>
-    
-    
-    
-    <a href="/tags/#版本控制" title="版本控制" rel="1">版本控制</a>
-    
-    
-    
-    <a href="/tags/#工程工具" title="工程工具" rel="1">工程工具</a>
-    
-    
-    
-    <a href="/tags/#矩阵求导" title="矩阵求导" rel="1">矩阵求导</a>
-    
-    
-    
-    <a href="/tags/#CNN" title="CNN" rel="1">CNN</a>
-    
-    
-    
-    <a href="/tags/#图像分类" title="图像分类" rel="1">图像分类</a>
-    
-    
-    
-    <a href="/tags/#机器学习" title="机器学习" rel="13">机器学习</a>
-    
-    
-    
-    <a href="/tags/#无监督学习" title="无监督学习" rel="1">无监督学习</a>
-    
-    
-    
-    <a href="/tags/#聚类" title="聚类" rel="2">聚类</a>
-    
-    
-    
-    <a href="/tags/#异常检测" title="异常检测" rel="1">异常检测</a>
-    
-    
-    
-    <a href="/tags/#推荐系统" title="推荐系统" rel="1">推荐系统</a>
-    
-    
-    
-    <a href="/tags/#强化学习" title="强化学习" rel="1">强化学习</a>
-    
-    
-    
-    <a href="/tags/#马尔科夫链" title="马尔科夫链" rel="1">马尔科夫链</a>
-    
-    
-    
-    <a href="/tags/#HMM" title="HMM" rel="1">HMM</a>
-    
-    
-    
-    <a href="/tags/#回归" title="回归" rel="1">回归</a>
-    
-    
-    
-    <a href="/tags/#分类" title="分类" rel="1">分类</a>
-    
-    
-    
-    <a href="/tags/#线性回归" title="线性回归" rel="1">线性回归</a>
-    
-    
-    
-    <a href="/tags/#梯度下降" title="梯度下降" rel="1">梯度下降</a>
-    
-    
-    
-    <a href="/tags/#KNN" title="KNN" rel="1">KNN</a>
-    
-    
-    
-    <a href="/tags/#K-近邻" title="K-近邻" rel="1">K-近邻</a>
-    
-    
-    
-    <a href="/tags/#决策树" title="决策树" rel="2">决策树</a>
-    
-    
-    
-    <a href="/tags/#逻辑回归" title="逻辑回归" rel="1">逻辑回归</a>
-    
-    
-    
-    <a href="/tags/#分类评估" title="分类评估" rel="1">分类评估</a>
-    
-    
-    
-    <a href="/tags/#集成学习" title="集成学习" rel="1">集成学习</a>
-    
-    
-    
-    <a href="/tags/#随机森林" title="随机森林" rel="1">随机森林</a>
-    
-    
-    
-    <a href="/tags/#Bagging" title="Bagging" rel="1">Bagging</a>
-    
-    
-    
-    <a href="/tags/#朴素贝叶斯" title="朴素贝叶斯" rel="1">朴素贝叶斯</a>
-    
-    
-    
-    <a href="/tags/#文本分类" title="文本分类" rel="1">文本分类</a>
-    
-    
-    
-    <a href="/tags/#EM算法" title="EM算法" rel="1">EM算法</a>
-    
-    
-    
-    <a href="/tags/#极大似然估计" title="极大似然估计" rel="1">极大似然估计</a>
-    
-    
-    
-    <a href="/tags/#KMeans" title="KMeans" rel="1">KMeans</a>
-    
-    
-    
-    <a href="/tags/#信息熵" title="信息熵" rel="1">信息熵</a>
-    
-    
-    
-    <a href="/tags/#SVM" title="SVM" rel="1">SVM</a>
-    
-    
-    
-    <a href="/tags/#支持向量机" title="支持向量机" rel="1">支持向量机</a>
-    
-    
-  </div>
-</section>
-
-
-        <hr>
-    
-        <!-- Short About -->
-<section class="visible-md visible-lg">
-  <h5><a href="/about/">关于自己</a></h5>
-  <div class="short-about">
-
-    
-    <img id="avatar_pic" src="/img/avatar/avatar.jpg" alt="avatar_pic" style="box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, .5);
-    -moz-box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, .5);
-    -webkit-box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, .5);" />
-    
-
-    
-    <p>大模型算法/应用开发，个人学习笔记分享博客</p>
-    
-
-    <!-- SNS Link -->
-    <ul class="list-inline">
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-    </ul>
-  </div>
-</section>
-
-        <hr>
-    
-        <!-- RECENT POSTS -->
-
-<h5><a href="/">最近博文</a></h5>
-<div class="widget">
-  <ul>
-    
-    <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E8%A1%A3%E6%9C%8D%E5%88%86%E7%B1%BB%20Demo/">
-      <li>衣服分类 Demo</li>
-    </a>
-    
-    <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E7%AE%80%E5%8D%95%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E6%8E%A8%E5%AF%BC/">
-      <li>简单神经网络反向传播推导</li>
-    </a>
-    
-    <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E7%AE%80%E5%8D%95%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">
-      <li>简单神经网络</li>
-    </a>
-    
-    <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E5%8F%A4%E8%AF%97%E7%94%9F%E6%88%90%20Demo/">
-      <li>古诗生成 Demo</li>
-    </a>
-    
-    <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E5%85%A8%E8%BF%9E%E6%8E%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%9B%9E%E5%BD%92%E4%BB%BB%E5%8A%A1/">
-      <li>全连接神经网络的回归任务</li>
-    </a>
-    
-  </ul>
-</div>
-
-
-        <hr>
-    
-        <!-- Friends Blog -->
-
-<h5><a href="/">链友</a></h5>
-<ul class="list-inline">
-  
-  <li><a href="https://www.runoob.com/" target="_blank">菜鸟教程</a></li>
-  
-  <li><a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a></li>
-  
-  <li><a href="https://leetcode.cn/" target="_blank">力扣</a></li>
-  
-</ul>
-
-
-        <hr>
-    
-        <!-- Archives -->
-
-<h5><a href="/archives/">archives</a></h5>
-<div class="widget">
-  <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2026/07/">July 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2026/06/">June 2026</a><span class="archive-list-count">15</span></li></ul>
-</div>
-
-
-        <hr>
-    
-        <!-- Categories -->
-
-<h5><a href="/categories/">categories</a></h5>
-<div class="widget">
-  <ul>
-    
-    <a href="/categories/#AI">
-      <li>AI</li>
-    </a>
-    
-    <a href="/categories/#深度学习">
-      <li>深度学习</li>
-    </a>
-    
-    <a href="/categories/#工程">
-      <li>工程</li>
-    </a>
-    
-    <a href="/categories/#机器学习">
-      <li>机器学习</li>
-    </a>
-    
-  </ul>
-</div>
-
-
-        <hr>
-    
-</div>
-
-
-    
-  </div>
-</div>
+  </section>
+</main>
 
 
 		<!-- Footer (contains ThemeColor、viewer) -->

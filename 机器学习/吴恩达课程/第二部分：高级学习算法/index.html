@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="第二部分：高级学习算法 · Your Potential Beyond"/>
+  <meta property="og:description" content="从神经网络基础到决策树集成学习，深入理解前向传播、反向传播、激活函数与多分类，掌握偏差-方差诊断、XGBoost 与迁移学习的实际应用。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -452,14 +484,48 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/机器学习/">机器学习</a>
+      
+    </div>
 
+    <h1>第二部分：高级学习算法</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-06-18</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>37 分钟</span>
+        <span><b>字数</b>10.6k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/深度学习/">深度学习</a>
+      
+      <a href="/tags/神经网络/">神经网络</a>
+      
+      <a href="/tags/机器学习/">机器学习</a>
+      
+      <a href="/tags/决策树/">决策树</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <h2 id="一、神经网络">一、神经网络</h2>
 <h3 id="1、需求预测">1、需求预测</h3>
 <p>举一个需求预测的栗子。在这个例子中，你试图预测某个产品是否会成为最畅销的产品。然后某件t恤是否会畅销。你已经收集了以下信息：t恤种类，t恤价格，以及哪些是最畅销的。如果你选用sigmoid作为逻辑回归的激活函数，然后拟合到这样的数据上。字母a来表示这个逻辑回归算法的输出，a(activation)的意思是激活。这个逻辑回归单元，或者说，这个小逻辑回归算法，可以看作是大脑中单个神经元的简化模型。神经元所做的就是先让我们输入价格x，然后把x带入上面的公式，计算得出a，最后输出这件t恤畅销的概率。</p>
@@ -855,25 +921,25 @@
 <li>决策树和集成树的一个巨大优势是它们可以很快的训练好。</li>
 </ul>
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          <li class="previous">
-            <a href="/机器学习/吴恩达课程/第三部分：无监督学习 推荐系统、强化学习/" data-toggle="tooltip" data-placement="top" title="第三部分：无监督学习 推荐系统、强化学习">&larr; Previous Post</a>
-          </li>
-          
-          
-          <li class="next">
-            <a href="/机器学习/吴恩达课程/第一部分：监督机器学习 回归与分类/" data-toggle="tooltip" data-placement="top" title="第一部分：监督机器学习 回归与分类">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        <a href="/机器学习/吴恩达课程/第三部分：无监督学习 推荐系统、强化学习/">
+          <span>← 上一篇</span>
+          <strong>第三部分：无监督学习 推荐系统、强化学习</strong>
+        </a>
+        
+        
+        <a href="/机器学习/吴恩达课程/第一部分：监督机器学习 回归与分类/">
+          <span>下一篇 →</span>
+          <strong>第一部分：监督机器学习 回归与分类</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -883,13 +949,11 @@
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -925,12 +989,10 @@
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -959,84 +1021,24 @@
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
+    <!-- Table of Contents -->
 
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%80%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">一、神经网络</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E9%9C%80%E6%B1%82%E9%A2%84%E6%B5%8B"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">1、需求预测</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">2、图像识别</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BA%8C%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">二、神经网络模型</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">1、神经网络层</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E6%9B%B4%E5%A4%8D%E6%9D%82%E7%9A%84%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">2、更复杂的神经网络</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">3、前向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E7%94%A8TensorFlow%E5%AE%9E%E8%B7%B5"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">4、用TensorFlow实践</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E5%8F%A6%E4%B8%80%E7%A7%8D%E6%90%AD%E5%BB%BA%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-nav-number">2.5.</span> <span class="toc-nav-text">5、另一种搭建神经网络的方法</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%89%E3%80%81%E5%AE%9E%E8%B7%B5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">三、实践神经网络</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%8D%95%E5%B1%82%E4%B8%AD%E7%9A%84%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">1、单层中的前向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD%E7%9A%84%E4%B8%80%E8%88%AC%E5%AE%9E%E7%8E%B0"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">2、前向传播的一般实现</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%9B%9B%E3%80%81%E8%AE%AD%E7%BB%83%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">四、训练神经网络</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81TensorFlow%E5%AE%9E%E7%8E%B0"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">1、TensorFlow实现</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E8%AE%AD%E7%BB%83%E7%BB%86%E8%8A%82"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">2、训练细节</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81Sigmoid%E5%87%BD%E6%95%B0%E7%9A%84%E4%BB%A3%E6%9B%BF%E6%96%B9%E6%A1%88"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">3、Sigmoid函数的代替方案</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0"><span class="toc-nav-number">4.4.</span> <span class="toc-nav-text">4、如何选择激活函数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7"><span class="toc-nav-number">4.5.</span> <span class="toc-nav-text">5、激活函数的重要性</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BA%94%E3%80%81%E5%A4%9A%E5%88%86%E7%B1%BB"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">五、多分类</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%A4%9A%E7%B1%BB"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">1、多类</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81softmax"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">2、softmax</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81softmax%E5%87%BD%E6%95%B0%E4%B8%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">5.3.</span> <span class="toc-nav-text">3、softmax函数与神经网络</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E5%A4%9A%E6%A0%87%E7%AD%BE%E5%88%86%E7%B1%BB"><span class="toc-nav-number">5.4.</span> <span class="toc-nav-text">4、多标签分类</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%85%AD%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A6%82%E5%BF%B5%E8%A1%A5%E5%85%85"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">六、神经网络概念补充</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">1、进阶优化</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%8D%B7%E7%A7%AF%E5%B1%82"><span class="toc-nav-number">6.2.</span> <span class="toc-nav-text">2、卷积层</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E7%AE%97%E6%B3%95"><span class="toc-nav-number">6.3.</span> <span class="toc-nav-text">3、反向传播算法</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E8%AE%A1%E7%AE%97%E5%9B%BE"><span class="toc-nav-number">6.4.</span> <span class="toc-nav-text">4、计算图</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%83%E3%80%81%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%AE%9E%E8%B7%B5%E5%BB%BA%E8%AE%AE"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">七、机器学习实践建议</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%BD%93%E9%81%87%E5%88%B0%E9%A2%84%E6%B5%8B%E7%BB%93%E6%9E%9C%E5%AD%98%E5%9C%A8%E8%BE%83%E5%A4%A7%E8%AF%AF%E5%B7%AE%E6%97%B6%EF%BC%8C%E5%BA%94%E8%AF%A5%E6%80%8E%E4%B9%88%E5%8A%9E%E5%91%A2%EF%BC%9F"><span class="toc-nav-number">7.1.</span> <span class="toc-nav-text">1、当遇到预测结果存在较大误差时，应该怎么办呢？</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">7.2.</span> <span class="toc-nav-text">2、模型评估</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9-%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81"><span class="toc-nav-number">7.3.</span> <span class="toc-nav-text">3、模型选择&amp;交叉验证</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E8%AF%8A%E6%96%AD%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE"><span class="toc-nav-number">7.4.</span> <span class="toc-nav-text">4、诊断偏差方差</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E6%AD%A3%E5%88%99%E5%8C%96-%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE"><span class="toc-nav-number">7.5.</span> <span class="toc-nav-text">5、正则化&amp;偏差方差</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6%E3%80%81%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF"><span class="toc-nav-number">7.6.</span> <span class="toc-nav-text">6、学习曲线</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7%E3%80%81%E5%86%B3%E5%AE%9A%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="toc-nav-number">7.7.</span> <span class="toc-nav-text">7、决定下一步</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#8%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E8%B7%AF%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%81%8F%E5%B7%AE"><span class="toc-nav-number">7.8.</span> <span class="toc-nav-text">8、神经网路与方差偏差</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#9%E3%80%81%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%8F%91%E5%B1%95"><span class="toc-nav-number">7.9.</span> <span class="toc-nav-text">9、机器学习的迭代发展</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#10%E3%80%81%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90"><span class="toc-nav-number">7.10.</span> <span class="toc-nav-text">10、误差分析</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#11%E3%80%81%E6%B7%BB%E5%8A%A0%E6%95%B0%E6%8D%AE"><span class="toc-nav-number">7.11.</span> <span class="toc-nav-text">11、添加数据</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#12%E3%80%81%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90"><span class="toc-nav-number">7.12.</span> <span class="toc-nav-text">12、数据合成</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#13%E3%80%81%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0"><span class="toc-nav-number">7.13.</span> <span class="toc-nav-text">13、迁移学习</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#14%E3%80%81%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E7%9A%84%E5%85%A8%E6%B5%81%E7%A8%8B"><span class="toc-nav-number">7.14.</span> <span class="toc-nav-text">14、机器学习项目的全流程</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%85%AB%E3%80%81%E6%95%B0%E6%8D%AE%E5%80%BE%E6%96%9C%EF%BC%88%E9%80%89%E4%BF%AE%EF%BC%89"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">八、数据倾斜（选修）</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E8%AF%AF%E5%B7%AE%E6%8C%87%E6%A0%87"><span class="toc-nav-number">8.1.</span> <span class="toc-nav-text">1、误差指标</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E6%9D%83%E8%A1%A1%E7%B2%BE%E7%A1%AE%E5%BA%A6%E4%B8%8E%E5%8F%AC%E5%9B%9E%E7%8E%87"><span class="toc-nav-number">8.2.</span> <span class="toc-nav-text">2、权衡精确度与召回率</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B9%9D%E3%80%81%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-nav-number">9.</span> <span class="toc-nav-text">九、决策树</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%86%B3%E7%AD%96%E6%A0%91%E6%A8%A1%E5%9E%8B"><span class="toc-nav-number">9.1.</span> <span class="toc-nav-text">1、决策树模型</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%AD%A6%E4%B9%A0%E8%BF%87%E7%A8%8B"><span class="toc-nav-number">9.2.</span> <span class="toc-nav-text">2、学习过程</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E6%B5%8B%E9%87%8F%E7%BA%AF%E5%BA%A6"><span class="toc-nav-number">9.3.</span> <span class="toc-nav-text">3、测量纯度</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E9%80%89%E6%8B%A9%E6%8B%86%E5%88%86%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A"><span class="toc-nav-number">9.4.</span> <span class="toc-nav-text">4、选择拆分信息增益</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E6%95%B4%E5%90%88"><span class="toc-nav-number">9.5.</span> <span class="toc-nav-text">5、整合</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6%E3%80%81one-hot%EF%BC%9A%E5%88%86%E7%B1%BB%E7%89%B9%E5%BE%81"><span class="toc-nav-number">9.6.</span> <span class="toc-nav-text">6、one-hot：分类特征</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7%E3%80%81%E8%BF%9E%E7%BB%AD%E5%80%BC%E7%9A%84%E7%89%B9%E5%BE%81"><span class="toc-nav-number">9.7.</span> <span class="toc-nav-text">7、连续值的特征</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#8%E3%80%81%E5%9B%9E%E5%BD%92%E6%A0%91"><span class="toc-nav-number">9.8.</span> <span class="toc-nav-text">8、回归树</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#9%E3%80%81%E9%9B%86%E6%88%90%E6%A0%91%EF%BC%9A%E4%BD%BF%E7%94%A8%E5%A4%9A%E4%B8%AA%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-nav-number">9.9.</span> <span class="toc-nav-text">9、集成树：使用多个决策树</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#10%E3%80%81%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7"><span class="toc-nav-number">9.10.</span> <span class="toc-nav-text">10、放回抽样</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#11%E3%80%81%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97%E7%AE%97%E6%B3%95"><span class="toc-nav-number">9.11.</span> <span class="toc-nav-text">11、随机森林算法</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#12%E3%80%81XGboost"><span class="toc-nav-number">9.12.</span> <span class="toc-nav-text">12、XGboost</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#13%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-nav-number">9.13.</span> <span class="toc-nav-text">13、什么时候用决策树</span></a></li></ol></li></ol>
-        
-        </div>
-      </aside>
-    
-
-
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#深度学习" title="深度学习">深度学习</a>
-            
-            <a class="tag" href="/tags/#神经网络" title="神经网络">神经网络</a>
-            
-            <a class="tag" href="/tags/#机器学习" title="机器学习">机器学习</a>
-            
-            <a class="tag" href="/tags/#决策树" title="决策树">决策树</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
+  <aside id="sidebar" class="ypb-toc-sidebar" aria-label="目录">
+    <div id="toc" class="toc-article">
+      <strong class="toc-title">目录</strong>
+      <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%80%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">一、神经网络</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E9%9C%80%E6%B1%82%E9%A2%84%E6%B5%8B"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">1、需求预测</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">2、图像识别</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BA%8C%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">二、神经网络模型</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">1、神经网络层</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E6%9B%B4%E5%A4%8D%E6%9D%82%E7%9A%84%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">2、更复杂的神经网络</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">3、前向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E7%94%A8TensorFlow%E5%AE%9E%E8%B7%B5"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">4、用TensorFlow实践</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E5%8F%A6%E4%B8%80%E7%A7%8D%E6%90%AD%E5%BB%BA%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-nav-number">2.5.</span> <span class="toc-nav-text">5、另一种搭建神经网络的方法</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%89%E3%80%81%E5%AE%9E%E8%B7%B5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">三、实践神经网络</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%8D%95%E5%B1%82%E4%B8%AD%E7%9A%84%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">1、单层中的前向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD%E7%9A%84%E4%B8%80%E8%88%AC%E5%AE%9E%E7%8E%B0"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">2、前向传播的一般实现</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%9B%9B%E3%80%81%E8%AE%AD%E7%BB%83%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">四、训练神经网络</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81TensorFlow%E5%AE%9E%E7%8E%B0"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">1、TensorFlow实现</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E8%AE%AD%E7%BB%83%E7%BB%86%E8%8A%82"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">2、训练细节</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81Sigmoid%E5%87%BD%E6%95%B0%E7%9A%84%E4%BB%A3%E6%9B%BF%E6%96%B9%E6%A1%88"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">3、Sigmoid函数的代替方案</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0"><span class="toc-nav-number">4.4.</span> <span class="toc-nav-text">4、如何选择激活函数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7"><span class="toc-nav-number">4.5.</span> <span class="toc-nav-text">5、激活函数的重要性</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BA%94%E3%80%81%E5%A4%9A%E5%88%86%E7%B1%BB"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">五、多分类</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%A4%9A%E7%B1%BB"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">1、多类</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81softmax"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">2、softmax</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81softmax%E5%87%BD%E6%95%B0%E4%B8%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-nav-number">5.3.</span> <span class="toc-nav-text">3、softmax函数与神经网络</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E5%A4%9A%E6%A0%87%E7%AD%BE%E5%88%86%E7%B1%BB"><span class="toc-nav-number">5.4.</span> <span class="toc-nav-text">4、多标签分类</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%85%AD%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A6%82%E5%BF%B5%E8%A1%A5%E5%85%85"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">六、神经网络概念补充</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">1、进阶优化</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%8D%B7%E7%A7%AF%E5%B1%82"><span class="toc-nav-number">6.2.</span> <span class="toc-nav-text">2、卷积层</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E7%AE%97%E6%B3%95"><span class="toc-nav-number">6.3.</span> <span class="toc-nav-text">3、反向传播算法</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E8%AE%A1%E7%AE%97%E5%9B%BE"><span class="toc-nav-number">6.4.</span> <span class="toc-nav-text">4、计算图</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%83%E3%80%81%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%AE%9E%E8%B7%B5%E5%BB%BA%E8%AE%AE"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">七、机器学习实践建议</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%BD%93%E9%81%87%E5%88%B0%E9%A2%84%E6%B5%8B%E7%BB%93%E6%9E%9C%E5%AD%98%E5%9C%A8%E8%BE%83%E5%A4%A7%E8%AF%AF%E5%B7%AE%E6%97%B6%EF%BC%8C%E5%BA%94%E8%AF%A5%E6%80%8E%E4%B9%88%E5%8A%9E%E5%91%A2%EF%BC%9F"><span class="toc-nav-number">7.1.</span> <span class="toc-nav-text">1、当遇到预测结果存在较大误差时，应该怎么办呢？</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">7.2.</span> <span class="toc-nav-text">2、模型评估</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9-%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81"><span class="toc-nav-number">7.3.</span> <span class="toc-nav-text">3、模型选择&amp;交叉验证</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E8%AF%8A%E6%96%AD%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE"><span class="toc-nav-number">7.4.</span> <span class="toc-nav-text">4、诊断偏差方差</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E6%AD%A3%E5%88%99%E5%8C%96-%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE"><span class="toc-nav-number">7.5.</span> <span class="toc-nav-text">5、正则化&amp;偏差方差</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6%E3%80%81%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF"><span class="toc-nav-number">7.6.</span> <span class="toc-nav-text">6、学习曲线</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7%E3%80%81%E5%86%B3%E5%AE%9A%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="toc-nav-number">7.7.</span> <span class="toc-nav-text">7、决定下一步</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#8%E3%80%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E8%B7%AF%E4%B8%8E%E6%96%B9%E5%B7%AE%E5%81%8F%E5%B7%AE"><span class="toc-nav-number">7.8.</span> <span class="toc-nav-text">8、神经网路与方差偏差</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#9%E3%80%81%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%8F%91%E5%B1%95"><span class="toc-nav-number">7.9.</span> <span class="toc-nav-text">9、机器学习的迭代发展</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#10%E3%80%81%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90"><span class="toc-nav-number">7.10.</span> <span class="toc-nav-text">10、误差分析</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#11%E3%80%81%E6%B7%BB%E5%8A%A0%E6%95%B0%E6%8D%AE"><span class="toc-nav-number">7.11.</span> <span class="toc-nav-text">11、添加数据</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#12%E3%80%81%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90"><span class="toc-nav-number">7.12.</span> <span class="toc-nav-text">12、数据合成</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#13%E3%80%81%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0"><span class="toc-nav-number">7.13.</span> <span class="toc-nav-text">13、迁移学习</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#14%E3%80%81%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E7%9A%84%E5%85%A8%E6%B5%81%E7%A8%8B"><span class="toc-nav-number">7.14.</span> <span class="toc-nav-text">14、机器学习项目的全流程</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%85%AB%E3%80%81%E6%95%B0%E6%8D%AE%E5%80%BE%E6%96%9C%EF%BC%88%E9%80%89%E4%BF%AE%EF%BC%89"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">八、数据倾斜（选修）</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E8%AF%AF%E5%B7%AE%E6%8C%87%E6%A0%87"><span class="toc-nav-number">8.1.</span> <span class="toc-nav-text">1、误差指标</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E6%9D%83%E8%A1%A1%E7%B2%BE%E7%A1%AE%E5%BA%A6%E4%B8%8E%E5%8F%AC%E5%9B%9E%E7%8E%87"><span class="toc-nav-number">8.2.</span> <span class="toc-nav-text">2、权衡精确度与召回率</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B9%9D%E3%80%81%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-nav-number">9.</span> <span class="toc-nav-text">九、决策树</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#1%E3%80%81%E5%86%B3%E7%AD%96%E6%A0%91%E6%A8%A1%E5%9E%8B"><span class="toc-nav-number">9.1.</span> <span class="toc-nav-text">1、决策树模型</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2%E3%80%81%E5%AD%A6%E4%B9%A0%E8%BF%87%E7%A8%8B"><span class="toc-nav-number">9.2.</span> <span class="toc-nav-text">2、学习过程</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#3%E3%80%81%E6%B5%8B%E9%87%8F%E7%BA%AF%E5%BA%A6"><span class="toc-nav-number">9.3.</span> <span class="toc-nav-text">3、测量纯度</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4%E3%80%81%E9%80%89%E6%8B%A9%E6%8B%86%E5%88%86%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A"><span class="toc-nav-number">9.4.</span> <span class="toc-nav-text">4、选择拆分信息增益</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#5%E3%80%81%E6%95%B4%E5%90%88"><span class="toc-nav-number">9.5.</span> <span class="toc-nav-text">5、整合</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#6%E3%80%81one-hot%EF%BC%9A%E5%88%86%E7%B1%BB%E7%89%B9%E5%BE%81"><span class="toc-nav-number">9.6.</span> <span class="toc-nav-text">6、one-hot：分类特征</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#7%E3%80%81%E8%BF%9E%E7%BB%AD%E5%80%BC%E7%9A%84%E7%89%B9%E5%BE%81"><span class="toc-nav-number">9.7.</span> <span class="toc-nav-text">7、连续值的特征</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#8%E3%80%81%E5%9B%9E%E5%BD%92%E6%A0%91"><span class="toc-nav-number">9.8.</span> <span class="toc-nav-text">8、回归树</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#9%E3%80%81%E9%9B%86%E6%88%90%E6%A0%91%EF%BC%9A%E4%BD%BF%E7%94%A8%E5%A4%9A%E4%B8%AA%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-nav-number">9.9.</span> <span class="toc-nav-text">9、集成树：使用多个决策树</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#10%E3%80%81%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7"><span class="toc-nav-number">9.10.</span> <span class="toc-nav-text">10、放回抽样</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#11%E3%80%81%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97%E7%AE%97%E6%B3%95"><span class="toc-nav-number">9.11.</span> <span class="toc-nav-text">11、随机森林算法</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#12%E3%80%81XGboost"><span class="toc-nav-number">9.12.</span> <span class="toc-nav-text">12、XGboost</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#13%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-nav-number">9.13.</span> <span class="toc-nav-text">13、什么时候用决策树</span></a></li></ol></li></ol>
     </div>
+  </aside>
+
+
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -1078,7 +1080,6 @@
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 

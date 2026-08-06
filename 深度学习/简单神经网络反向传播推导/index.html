@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="简单神经网络反向传播推导 · Your Potential Beyond"/>
+  <meta property="og:description" content="推导一个简单多层神经网络的前向传播与反向传播过程，整理 Softmax、交叉熵、ReLU、权重梯度与矩阵求导公式。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -452,14 +484,48 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/深度学习/">深度学习</a>
+      
+    </div>
 
+    <h1>简单神经网络反向传播推导</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-07-10</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>14 分钟</span>
+        <span><b>字数</b>2.5k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/深度学习/">深度学习</a>
+      
+      <a href="/tags/神经网络/">神经网络</a>
+      
+      <a href="/tags/反向传播/">反向传播</a>
+      
+      <a href="/tags/矩阵求导/">矩阵求导</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <h2 id="一、前向传播">一、前向传播</h2>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">X(1×2) → W₁(2×3) → z₁ → ReLU → a₁ → W₂(3×2) → z₂ → ReLU → a₂ → W₃(2×2) → z₃ → softmax → ŷ → CE loss</span><br></pre></td></tr></table></figure>
 <p>\[
@@ -846,25 +912,25 @@ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j
 \]</p>
 <p>直观理解：$ z_i \leq 0 $ 的神经元对损失没有贡献（梯度为 0），反向传播时信号在此被截断。</p>
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          <li class="previous">
-            <a href="/深度学习/衣服分类 Demo/" data-toggle="tooltip" data-placement="top" title="衣服分类 Demo">&larr; Previous Post</a>
-          </li>
-          
-          
-          <li class="next">
-            <a href="/深度学习/简单神经网络/" data-toggle="tooltip" data-placement="top" title="简单神经网络">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        <a href="/深度学习/衣服分类 Demo/">
+          <span>← 上一篇</span>
+          <strong>衣服分类 Demo</strong>
+        </a>
+        
+        
+        <a href="/深度学习/简单神经网络/">
+          <span>下一篇 →</span>
+          <strong>简单神经网络</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -874,13 +940,11 @@ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -916,12 +980,10 @@ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -950,84 +1012,24 @@ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
+    <!-- Table of Contents -->
 
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%80%E3%80%81%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">一、前向传播</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BA%8C%E3%80%81%E7%9F%A9%E9%98%B5%E6%B1%82%E5%AF%BC%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">二、矩阵求导公式速查</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%BA%BF%E6%80%A7%E5%8F%98%E6%8D%A2"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">线性变换</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%80%90%E5%85%83%E7%B4%A0%E6%BF%80%E6%B4%BB"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">逐元素激活</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#softmax-%E4%BA%A4%E5%8F%89%E7%86%B5%EF%BC%88%E8%81%94%E5%90%88%E7%BB%93%E8%AE%BA%EF%BC%89"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">softmax + 交叉熵（联合结论）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%89%E3%80%81%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">三、反向传播</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%A6%82%E8%A7%88"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">概览</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-1-%E6%AD%A5%EF%BC%9A%E8%BE%93%E5%87%BA%E5%B1%82%E8%B5%B7%E7%82%B9"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">第 1 步：输出层起点</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-2-%E6%AD%A5%EF%BC%9A%E8%BE%93%E5%87%BA%E5%B1%82%E5%8F%82%E6%95%B0"><span class="toc-nav-number">3.3.</span> <span class="toc-nav-text">第 2 步：输出层参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-3-%E6%AD%A5%EF%BC%9A%E5%9B%9E%E4%BC%A0%E8%87%B3-$%20z_2%20$"><span class="toc-nav-number">3.4.</span> <span class="toc-nav-text">第 3 步：回传至 $ z_2 $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-4-%E6%AD%A5%EF%BC%9A%E9%9A%90%E8%97%8F%E5%B1%82-2-%E5%8F%82%E6%95%B0"><span class="toc-nav-number">3.5.</span> <span class="toc-nav-text">第 4 步：隐藏层 2 参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-5-%E6%AD%A5%EF%BC%9A%E5%9B%9E%E4%BC%A0%E8%87%B3-$%20z_1%20$"><span class="toc-nav-number">3.6.</span> <span class="toc-nav-text">第 5 步：回传至 $ z_1 $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-6-%E6%AD%A5%EF%BC%9A%E9%9A%90%E8%97%8F%E5%B1%82-1-%E5%8F%82%E6%95%B0"><span class="toc-nav-number">3.7.</span> <span class="toc-nav-text">第 6 步：隐藏层 1 参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%AE%8C%E6%95%B4%E6%A2%AF%E5%BA%A6%E6%B5%81%EF%BC%88%E4%B8%80%E5%9B%BE%E7%BA%B5%E8%A7%88%EF%BC%89"><span class="toc-nav-number">3.8.</span> <span class="toc-nav-text">完整梯度流（一图纵览）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%AF%8F%E5%B1%82%E7%BB%9F%E4%B8%80%E6%A8%A1%E5%BC%8F"><span class="toc-nav-number">3.9.</span> <span class="toc-nav-text">每层统一模式</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%9B%9B%E3%80%81%E6%95%B0%E5%80%BC%E7%A4%BA%E4%BE%8B"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">四、数值示例</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-1-%E6%9D%83%E9%87%8D"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">4.1 权重</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-2-%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">4.2 前向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-3-%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">4.3 反向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-4-%E6%A2%AF%E5%BA%A6%E6%B1%87%E6%80%BB"><span class="toc-nav-number">4.4.</span> <span class="toc-nav-text">4.4 梯度汇总</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-5-%E5%8F%82%E6%95%B0%E6%9B%B4%E6%96%B0%EF%BC%88lr-0-1%EF%BC%89"><span class="toc-nav-number">4.5.</span> <span class="toc-nav-text">4.5 参数更新（lr &#x3D; 0.1）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">附录</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-A%EF%BC%9Asoftmax-%E4%BA%A4%E5%8F%89%E7%86%B5%E8%81%94%E5%90%88%E6%B1%82%E5%AF%BC%EF%BC%88R5-%E6%8E%A8%E5%AF%BC%EF%BC%89"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">附录 A：softmax + 交叉熵联合求导（R5 推导）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-B%EF%BC%9AR1-%E6%8E%A8%E5%AF%BC-%E2%80%94%E2%80%94-$%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20W%7D(XW%20+%20b)%20=%20X%5ET%20$"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">附录 B：R1 推导 —— $ \frac{\partial}{\partial W}(XW + b) &#x3D; X^T $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-C%EF%BC%9AR2-%E6%8E%A8%E5%AF%BC-%E2%80%94%E2%80%94-$%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20X%7D(XW%20+%20b)%20=%20W%5ET%20$"><span class="toc-nav-number">5.3.</span> <span class="toc-nav-text">附录 C：R2 推导 —— $ \frac{\partial}{\partial X}(XW + b) &#x3D; W^T $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-D%EF%BC%9AReLU-%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0"><span class="toc-nav-number">5.4.</span> <span class="toc-nav-text">附录 D：ReLU 及其导数</span></a></li></ol></li></ol>
-        
-        </div>
-      </aside>
-    
-
-
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#深度学习" title="深度学习">深度学习</a>
-            
-            <a class="tag" href="/tags/#神经网络" title="神经网络">神经网络</a>
-            
-            <a class="tag" href="/tags/#反向传播" title="反向传播">反向传播</a>
-            
-            <a class="tag" href="/tags/#矩阵求导" title="矩阵求导">矩阵求导</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
+  <aside id="sidebar" class="ypb-toc-sidebar" aria-label="目录">
+    <div id="toc" class="toc-article">
+      <strong class="toc-title">目录</strong>
+      <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%80%E3%80%81%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">一、前向传播</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BA%8C%E3%80%81%E7%9F%A9%E9%98%B5%E6%B1%82%E5%AF%BC%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">二、矩阵求导公式速查</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%BA%BF%E6%80%A7%E5%8F%98%E6%8D%A2"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">线性变换</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%80%90%E5%85%83%E7%B4%A0%E6%BF%80%E6%B4%BB"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">逐元素激活</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#softmax-%E4%BA%A4%E5%8F%89%E7%86%B5%EF%BC%88%E8%81%94%E5%90%88%E7%BB%93%E8%AE%BA%EF%BC%89"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">softmax + 交叉熵（联合结论）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%89%E3%80%81%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">三、反向传播</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%A6%82%E8%A7%88"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">概览</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-1-%E6%AD%A5%EF%BC%9A%E8%BE%93%E5%87%BA%E5%B1%82%E8%B5%B7%E7%82%B9"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">第 1 步：输出层起点</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-2-%E6%AD%A5%EF%BC%9A%E8%BE%93%E5%87%BA%E5%B1%82%E5%8F%82%E6%95%B0"><span class="toc-nav-number">3.3.</span> <span class="toc-nav-text">第 2 步：输出层参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-3-%E6%AD%A5%EF%BC%9A%E5%9B%9E%E4%BC%A0%E8%87%B3-$%20z_2%20$"><span class="toc-nav-number">3.4.</span> <span class="toc-nav-text">第 3 步：回传至 $ z_2 $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-4-%E6%AD%A5%EF%BC%9A%E9%9A%90%E8%97%8F%E5%B1%82-2-%E5%8F%82%E6%95%B0"><span class="toc-nav-number">3.5.</span> <span class="toc-nav-text">第 4 步：隐藏层 2 参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-5-%E6%AD%A5%EF%BC%9A%E5%9B%9E%E4%BC%A0%E8%87%B3-$%20z_1%20$"><span class="toc-nav-number">3.6.</span> <span class="toc-nav-text">第 5 步：回传至 $ z_1 $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC-6-%E6%AD%A5%EF%BC%9A%E9%9A%90%E8%97%8F%E5%B1%82-1-%E5%8F%82%E6%95%B0"><span class="toc-nav-number">3.7.</span> <span class="toc-nav-text">第 6 步：隐藏层 1 参数</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%AE%8C%E6%95%B4%E6%A2%AF%E5%BA%A6%E6%B5%81%EF%BC%88%E4%B8%80%E5%9B%BE%E7%BA%B5%E8%A7%88%EF%BC%89"><span class="toc-nav-number">3.8.</span> <span class="toc-nav-text">完整梯度流（一图纵览）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%AF%8F%E5%B1%82%E7%BB%9F%E4%B8%80%E6%A8%A1%E5%BC%8F"><span class="toc-nav-number">3.9.</span> <span class="toc-nav-text">每层统一模式</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%9B%9B%E3%80%81%E6%95%B0%E5%80%BC%E7%A4%BA%E4%BE%8B"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">四、数值示例</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-1-%E6%9D%83%E9%87%8D"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">4.1 权重</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-2-%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">4.2 前向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-3-%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">4.3 反向传播</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-4-%E6%A2%AF%E5%BA%A6%E6%B1%87%E6%80%BB"><span class="toc-nav-number">4.4.</span> <span class="toc-nav-text">4.4 梯度汇总</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#4-5-%E5%8F%82%E6%95%B0%E6%9B%B4%E6%96%B0%EF%BC%88lr-0-1%EF%BC%89"><span class="toc-nav-number">4.5.</span> <span class="toc-nav-text">4.5 参数更新（lr &#x3D; 0.1）</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">附录</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-A%EF%BC%9Asoftmax-%E4%BA%A4%E5%8F%89%E7%86%B5%E8%81%94%E5%90%88%E6%B1%82%E5%AF%BC%EF%BC%88R5-%E6%8E%A8%E5%AF%BC%EF%BC%89"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">附录 A：softmax + 交叉熵联合求导（R5 推导）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-B%EF%BC%9AR1-%E6%8E%A8%E5%AF%BC-%E2%80%94%E2%80%94-$%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20W%7D(XW%20+%20b)%20=%20X%5ET%20$"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">附录 B：R1 推导 —— $ \frac{\partial}{\partial W}(XW + b) &#x3D; X^T $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-C%EF%BC%9AR2-%E6%8E%A8%E5%AF%BC-%E2%80%94%E2%80%94-$%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20X%7D(XW%20+%20b)%20=%20W%5ET%20$"><span class="toc-nav-number">5.3.</span> <span class="toc-nav-text">附录 C：R2 推导 —— $ \frac{\partial}{\partial X}(XW + b) &#x3D; W^T $</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%99%84%E5%BD%95-D%EF%BC%9AReLU-%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0"><span class="toc-nav-number">5.4.</span> <span class="toc-nav-text">附录 D：ReLU 及其导数</span></a></li></ol></li></ol>
     </div>
+  </aside>
+
+
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -1069,7 +1071,6 @@ z_j = \sum_{p=1}^{m} x_p \cdot w_{pj} + b_j
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 

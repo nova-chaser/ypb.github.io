@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="逻辑回归与分类评估 · Your Potential Beyond"/>
+  <meta property="og:description" content="逻辑回归sklearn实战补充——从癌症良恶性预测到精确率、召回率、ROC-AUC等分类评估指标详解，附完整代码案例。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -450,14 +482,46 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/机器学习/">机器学习</a>
+      
+    </div>
 
+    <h1>逻辑回归与分类评估</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-06-18</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>4 分钟</span>
+        <span><b>字数</b>1k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/机器学习/">机器学习</a>
+      
+      <a href="/tags/逻辑回归/">逻辑回归</a>
+      
+      <a href="/tags/分类评估/">分类评估</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <blockquote>
 <p>由于是再次学习，这里做一些知识点补充与实践笔记</p>
 </blockquote>
@@ -534,25 +598,25 @@
 <p>然后把这6对数据组成6个点(0,0.5),(0,1.0),(0.25,1),(0.5,1),(0.75,1),(1.0,1.0)。 这6个点在⼆维坐标系中能绘出来</p>
 <img src="https://cdn.nlark.com/yuque/0/2024/png/21443679/1723449858786-8874dde2-83c1-4f7d-8a20-ff047eab1940.png" width="660.8" title="" crop="0,0,1,1" id="u69b752da" class="ne-image">
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          <li class="previous">
-            <a href="/Agent 学习/知识点学习笔记/" data-toggle="tooltip" data-placement="top" title="Agent 与 MCP 知识点学习笔记">&larr; Previous Post</a>
-          </li>
-          
-          
-          <li class="next">
-            <a href="/机器学习/黑马教程/4、决策树算法/" data-toggle="tooltip" data-placement="top" title="决策树算法">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        <a href="/Agent 学习/知识点学习笔记/">
+          <span>← 上一篇</span>
+          <strong>Agent 与 MCP 知识点学习笔记</strong>
+        </a>
+        
+        
+        <a href="/机器学习/黑马教程/4、决策树算法/">
+          <span>下一篇 →</span>
+          <strong>决策树算法</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -562,13 +626,11 @@
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -604,12 +666,10 @@
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -638,82 +698,24 @@
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
+    <!-- Table of Contents -->
 
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1%E3%80%81%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E7%9A%84API"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1、逻辑回归的API</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2%E3%80%81ROC%E6%9B%B2%E7%BA%BF%E4%B8%8EAUC%E6%8C%87%E6%A0%87"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2、ROC曲线与AUC指标</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-1-TPR%E4%B8%8EFPR"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">2.1 TPR与FPR</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-2-ROC%E6%9B%B2%E7%BA%BF"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">2.2 ROC曲线</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-3-AUC%E6%8C%87%E6%A0%87"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">2.3 AUC指标</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-4-AUC%E8%AE%A1%E7%AE%97API"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">2.4 AUC计算API</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-5-ROC%E6%9B%B2%E7%BA%BF%E7%9A%84%E7%BB%98%E5%88%B6%EF%BC%88%E4%BA%86%E8%A7%A3%EF%BC%89"><span class="toc-nav-number">2.5.</span> <span class="toc-nav-text">2.5 ROC曲线的绘制（了解）</span></a></li></ol></li></ol>
-        
-        </div>
-      </aside>
-    
-
-
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#机器学习" title="机器学习">机器学习</a>
-            
-            <a class="tag" href="/tags/#逻辑回归" title="逻辑回归">逻辑回归</a>
-            
-            <a class="tag" href="/tags/#分类评估" title="分类评估">分类评估</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
+  <aside id="sidebar" class="ypb-toc-sidebar" aria-label="目录">
+    <div id="toc" class="toc-article">
+      <strong class="toc-title">目录</strong>
+      <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1%E3%80%81%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E7%9A%84API"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1、逻辑回归的API</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2%E3%80%81ROC%E6%9B%B2%E7%BA%BF%E4%B8%8EAUC%E6%8C%87%E6%A0%87"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2、ROC曲线与AUC指标</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-1-TPR%E4%B8%8EFPR"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">2.1 TPR与FPR</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-2-ROC%E6%9B%B2%E7%BA%BF"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">2.2 ROC曲线</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-3-AUC%E6%8C%87%E6%A0%87"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">2.3 AUC指标</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-4-AUC%E8%AE%A1%E7%AE%97API"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">2.4 AUC计算API</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#2-5-ROC%E6%9B%B2%E7%BA%BF%E7%9A%84%E7%BB%98%E5%88%B6%EF%BC%88%E4%BA%86%E8%A7%A3%EF%BC%89"><span class="toc-nav-number">2.5.</span> <span class="toc-nav-text">2.5 ROC曲线的绘制（了解）</span></a></li></ol></li></ol>
     </div>
+  </aside>
+
+
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -755,7 +757,6 @@
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 

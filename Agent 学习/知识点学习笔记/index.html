@@ -59,6 +59,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="大模型算法/应用开发，个人学习笔记分享博客"/>
   <meta name="keyword" content="ypb,机器学习,深度学习,大模型,算法,博客"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Agent 与 MCP 知识点学习笔记 · Your Potential Beyond"/>
+  <meta property="og:description" content="深入理解 AI Agent 核心架构——LLM + 工具 + 记忆 + 规划 + 编排，以及 MCP（Model Context Protocol）的 Client-Server 协议设计与三大能力（资源、工具、提示）。"/>
+  <meta property="og:image" content="https://nova-chaser.github.io/img/og-portfolio.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- 解除第三方图片防盗链限制 -->
   <meta name="referrer" content="no-referrer"/>
   <link rel="shortcut icon" href="/img/avatar/y.png"/>
@@ -144,11 +149,38 @@
   </title>
 <meta name="generator" content="Hexo 5.4.2"></head>
 
+<link rel="stylesheet" href="/css/portfolio.css"/>
 
 <!-- hack iOS CSS :active style -->
 
-	<body ontouchstart="" class="body--light body--dark">
+	<body ontouchstart="" class="body--light body--dark ypb-post-page">
 
+
+		<script>
+			(function () {
+				var storageKey = 'ypb-theme';
+				var storedTheme = null;
+				try {
+					storedTheme = window.localStorage.getItem(storageKey);
+				} catch (error) {}
+
+				if (storedTheme === 'light') {
+					document.body.classList.remove('body--dark');
+				} else if (storedTheme === 'dark') {
+					document.body.classList.add('body--dark');
+				}
+				document.documentElement.style.colorScheme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+
+				window.ypbToggleTheme = function () {
+					var isDark = document.body.classList.toggle('body--dark');
+					var nextTheme = isDark ? 'dark' : 'light';
+					document.documentElement.style.colorScheme = nextTheme;
+					try {
+						window.localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {}
+				};
+			})();
+		</script>
 
 		<!-- ThemeColor -->
 		
@@ -232,7 +264,7 @@
       <div class="navbar-collapse">
         <ul class="nav navbar-nav navbar-right">
           <li class="nav-toggle-item">
-            <a class="toggle" onclick="document.body.classList.toggle('body--dark'); return false;" title="切换主题">
+            <a class="toggle" onclick="window.ypbToggleTheme(); return false;" title="切换主题">
               <i class="mdui-icon material-icons light-mode"></i>
               <i class="mdui-icon material-icons dark-mode"></i>
             </a>
@@ -452,14 +484,48 @@
 	Friends Blog、
 	anchorjs、
 	) -->
-		<!-- Modify by Yu-Hsuan Yen -->
-<!-- Post Content -->
-<article>
-  <div class="container">
-    <div class="row">
-      <!-- Post Container -->
-      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+		
+<header class="ypb-reading-hero">
+  <div class="ypb-grid">
+    <div class="ypb-reading-eyebrow">
+      <span>04 / NOTE</span>
+      
+        <a href="/categories/AI/">AI</a>
+      
+    </div>
 
+    <h1>Agent 与 MCP 知识点学习笔记</h1>
+    
+
+    <div class="ypb-reading-meta">
+      <span><b>发布于</b>2026-06-18</span>
+      <span><b>作者</b>ypb</span>
+      
+        <span><b>阅读时间</b>46 分钟</span>
+        <span><b>字数</b>12.7k</span>
+      
+    </div>
+
+    
+    <div class="ypb-reading-tags">
+      
+      <a href="/tags/Agent/">Agent</a>
+      
+      <a href="/tags/MCP/">MCP</a>
+      
+      <a href="/tags/LLM/">LLM</a>
+      
+      <a href="/tags/AI/">AI</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+<article class="ypb-reading-shell">
+  <div class="ypb-grid ypb-reading-layout">
+    <main class="ypb-article-body">
+      <div class="ypb-article-content">
         <h1>基础概念</h1>
 <h2 id="什么是Agent">什么是Agent</h2>
 <p>可以这么理解：Agent = LLM + <strong>工具</strong> +** 记忆** + <strong>规划</strong> + <strong>编排</strong>。</p>
@@ -819,25 +885,25 @@
 <p>第三是<strong>效果评估</strong>，答案对不对很难系统性地衡量，不知道是哪个环节出了问题，优化就变成了瞎猜。</p>
 <h2 id="微调">微调</h2>
 
+      </div>
 
-        <hr>
-        <!-- Pager -->
-        <ul class="pager">
-          
-          <li class="previous">
-            <a href="/工程/Git/" data-toggle="tooltip" data-placement="top" title="Git 学习笔记">&larr; Previous Post</a>
-          </li>
-          
-          
-          <li class="next">
-            <a href="/机器学习/黑马教程/3、逻辑回归与分类评估/" data-toggle="tooltip" data-placement="top" title="逻辑回归与分类评估">Next Post &rarr;</a>
-          </li>
-          
-        </ul>
-
+      <nav class="ypb-post-pager" aria-label="相邻文章">
         
-        <!-- tip start -->
-        <!-- tip -->
+        <a href="/工程/Git/">
+          <span>← 上一篇</span>
+          <strong>Git 学习笔记</strong>
+        </a>
+        
+        
+        <a href="/机器学习/黑马教程/3、逻辑回归与分类评估/">
+          <span>下一篇 →</span>
+          <strong>逻辑回归与分类评估</strong>
+        </a>
+        
+      </nav>
+
+      
+      <section class="ypb-reading-tip"><!-- tip -->
 <!-- tip start -->
 <div class="tip">
   <p>
@@ -847,13 +913,11 @@
   </p>
 </div>
 <!-- tip end -->
+</section>
+      
 
-        <!-- tip end -->
-        
-
-        
-        <!-- Sharing Srtart -->
-        <!-- Social Social Share Post -->
+      
+      <section class="ypb-reading-share"><!-- Social Social Share Post -->
 <!-- Docs:https://github.com/overtrue/share.js -->
 
 <div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
@@ -889,12 +953,10 @@
 <!-- css & js -->
 <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
 <script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+</section>
+      
 
-        <!-- Sharing End -->
-        
-        <hr>
-
-        <!-- comments start -->
+      <section class="ypb-reading-comments">
         <!-- 1. gitalk comment -->
 
 
@@ -923,84 +985,24 @@
 <!-- 4. disqus comment -->
 
 
-        <!-- comments end -->
-        <hr>
+      </section>
+    </main>
 
-      </div>
+    <!-- Table of Contents -->
 
-      <!-- Catalog: Tabe of Content -->
-      <!-- Table of Contents -->
-
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">目录</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">基础概念</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFAgent"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">什么是Agent</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFMCP"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">什么是MCP</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFSkill"><span class="toc-nav-number">1.3.</span> <span class="toc-nav-text">什么是Skill</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#MCP%E4%B8%8Eskill%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-nav-number">1.4.</span> <span class="toc-nav-text">MCP与skill的区别</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Function-Calling"><span class="toc-nav-number">1.5.</span> <span class="toc-nav-text">Function Calling</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Agent%E7%9A%84%E8%AE%B0%E5%BF%86%E6%9C%BA%E5%88%B6%EF%BC%8C%E5%BC%80%E5%8F%91%E4%B8%AD%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1%E8%AE%B0%E5%BF%86%E6%A8%A1%E5%9D%97"><span class="toc-nav-number">1.6.</span> <span class="toc-nav-text">Agent的记忆机制，开发中如何设计记忆模块</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%EF%BC%8C%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%88%86%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-nav-number">1.7.</span> <span class="toc-nav-text">记忆管理，上下文窗口爆了怎么办</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Prompt-Engineering"><span class="toc-nav-number">1.8.</span> <span class="toc-nav-text">Prompt Engineering</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#font-style-color-rgb-38-38-38-Context-Engineering-font"><span class="toc-nav-number">1.9.</span> <span class="toc-nav-text">Context Engineering</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Harness-Engineering"><span class="toc-nav-number">1.10.</span> <span class="toc-nav-text">Harness Engineering</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#React%E8%8C%83%E5%BC%8Fprompt%E6%80%8E%E4%B9%88%E5%86%99"><span class="toc-nav-number">1.11.</span> <span class="toc-nav-text">React范式prompt怎么写</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Plan-and-execute"><span class="toc-nav-number">1.12.</span> <span class="toc-nav-text">Plan and execute</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Reflection"><span class="toc-nav-number">1.13.</span> <span class="toc-nav-text">Reflection</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E8%AE%BE%E8%AE%A1"><span class="toc-nav-number">1.14.</span> <span class="toc-nav-text">混合检索设计</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-nav-number">1.15.</span> <span class="toc-nav-text">向量数据库</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Embedding-%E9%80%89%E6%8B%A9%E4%B8%8E%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">1.16.</span> <span class="toc-nav-text">Embedding 选择与评估</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%B3%BB%E7%BB%9F%E6%B5%81%E7%A8%8B"><span class="toc-nav-number">1.17.</span> <span class="toc-nav-text">RAG系统流程</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RRF%EF%BC%88Reciprocal-Rank-Fusion%EF%BC%8C%E5%80%92%E6%95%B0%E6%8E%92%E5%90%8D%E8%9E%8D%E5%90%88%EF%BC%89"><span class="toc-nav-number">1.18.</span> <span class="toc-nav-text">RRF（Reciprocal Rank Fusion，倒数排名融合）</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-rerank%EF%BC%9F%E5%B8%B8%E8%A7%81-rerank-%E6%96%B9%E6%B3%95%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="toc-nav-number">1.19.</span> <span class="toc-nav-text">为什么需要 rerank？常见 rerank 方法有哪些？</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98"><span class="toc-nav-number">1.20.</span> <span class="toc-nav-text">RAG系统调优</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG-%E8%8C%83%E5%BC%8F"><span class="toc-nav-number">1.21.</span> <span class="toc-nav-text">RAG 范式</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BD%95%E6%97%B6%E4%BD%BF%E7%94%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1"><span class="toc-nav-number">1.22.</span> <span class="toc-nav-text">何时使用知识图谱</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%A6%82%E4%BD%95%E9%81%BF%E5%85%8DRAG%E4%B8%AD%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89"><span class="toc-nav-number">1.23.</span> <span class="toc-nav-text">如何避免RAG中大模型的幻觉</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG-%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">1.24.</span> <span class="toc-nav-text">RAG 评估</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%8A%A8%E6%80%81%E4%B8%8E%E6%8C%81%E7%BB%AD%E7%9A%84%E6%9B%B4%E6%96%B0"><span class="toc-nav-number">1.25.</span> <span class="toc-nav-text">RAG知识库如何实现动态与持续的更新</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%B3%BB%E7%BB%9F%E6%9C%80%E9%9A%BE%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-nav-number">1.26.</span> <span class="toc-nav-text">RAG系统最难的地方</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%BE%AE%E8%B0%83"><span class="toc-nav-number">1.27.</span> <span class="toc-nav-text">微调</span></a></li></ol></li></ol>
-        
-        </div>
-      </aside>
-    
-
-
-
-      <!-- Sidebar Container -->
-      <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-        <!-- Featured Tags -->
-        
-        <section>
-          <!-- no hr -->
-          <h5>
-            <a href="/tags/">特色标签</a>
-          </h5>
-          <div class="tags">
-            
-            <a class="tag" href="/tags/#Agent" title="Agent">Agent</a>
-            
-            <a class="tag" href="/tags/#MCP" title="MCP">MCP</a>
-            
-            <a class="tag" href="/tags/#LLM" title="LLM">LLM</a>
-            
-            <a class="tag" href="/tags/#AI" title="AI">AI</a>
-            
-          </div>
-        </section>
-        
-
-        <!-- Friends Blog -->
-        
-        <hr>
-        <h5>链友</h5>
-        <ul class="list-inline">
-
-          
-          <li>
-            <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
-          </li>
-          
-          <li>
-            <a href="https://chat.deepseek.com/" target="_blank">DeepSeek</a>
-          </li>
-          
-          <li>
-            <a href="https://leetcode.cn/" target="_blank">力扣</a>
-          </li>
-          
-        </ul>
-        
-      </div>
+  <aside id="sidebar" class="ypb-toc-sidebar" aria-label="目录">
+    <div id="toc" class="toc-article">
+      <strong class="toc-title">目录</strong>
+      <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">基础概念</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFAgent"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">什么是Agent</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFMCP"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">什么是MCP</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFSkill"><span class="toc-nav-number">1.3.</span> <span class="toc-nav-text">什么是Skill</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#MCP%E4%B8%8Eskill%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-nav-number">1.4.</span> <span class="toc-nav-text">MCP与skill的区别</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Function-Calling"><span class="toc-nav-number">1.5.</span> <span class="toc-nav-text">Function Calling</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Agent%E7%9A%84%E8%AE%B0%E5%BF%86%E6%9C%BA%E5%88%B6%EF%BC%8C%E5%BC%80%E5%8F%91%E4%B8%AD%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1%E8%AE%B0%E5%BF%86%E6%A8%A1%E5%9D%97"><span class="toc-nav-number">1.6.</span> <span class="toc-nav-text">Agent的记忆机制，开发中如何设计记忆模块</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%EF%BC%8C%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%88%86%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-nav-number">1.7.</span> <span class="toc-nav-text">记忆管理，上下文窗口爆了怎么办</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Prompt-Engineering"><span class="toc-nav-number">1.8.</span> <span class="toc-nav-text">Prompt Engineering</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#font-style-color-rgb-38-38-38-Context-Engineering-font"><span class="toc-nav-number">1.9.</span> <span class="toc-nav-text">Context Engineering</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Harness-Engineering"><span class="toc-nav-number">1.10.</span> <span class="toc-nav-text">Harness Engineering</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#React%E8%8C%83%E5%BC%8Fprompt%E6%80%8E%E4%B9%88%E5%86%99"><span class="toc-nav-number">1.11.</span> <span class="toc-nav-text">React范式prompt怎么写</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Plan-and-execute"><span class="toc-nav-number">1.12.</span> <span class="toc-nav-text">Plan and execute</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Reflection"><span class="toc-nav-number">1.13.</span> <span class="toc-nav-text">Reflection</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E8%AE%BE%E8%AE%A1"><span class="toc-nav-number">1.14.</span> <span class="toc-nav-text">混合检索设计</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-nav-number">1.15.</span> <span class="toc-nav-text">向量数据库</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Embedding-%E9%80%89%E6%8B%A9%E4%B8%8E%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">1.16.</span> <span class="toc-nav-text">Embedding 选择与评估</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%B3%BB%E7%BB%9F%E6%B5%81%E7%A8%8B"><span class="toc-nav-number">1.17.</span> <span class="toc-nav-text">RAG系统流程</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RRF%EF%BC%88Reciprocal-Rank-Fusion%EF%BC%8C%E5%80%92%E6%95%B0%E6%8E%92%E5%90%8D%E8%9E%8D%E5%90%88%EF%BC%89"><span class="toc-nav-number">1.18.</span> <span class="toc-nav-text">RRF（Reciprocal Rank Fusion，倒数排名融合）</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-rerank%EF%BC%9F%E5%B8%B8%E8%A7%81-rerank-%E6%96%B9%E6%B3%95%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="toc-nav-number">1.19.</span> <span class="toc-nav-text">为什么需要 rerank？常见 rerank 方法有哪些？</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98"><span class="toc-nav-number">1.20.</span> <span class="toc-nav-text">RAG系统调优</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG-%E8%8C%83%E5%BC%8F"><span class="toc-nav-number">1.21.</span> <span class="toc-nav-text">RAG 范式</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BD%95%E6%97%B6%E4%BD%BF%E7%94%A8%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1"><span class="toc-nav-number">1.22.</span> <span class="toc-nav-text">何时使用知识图谱</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%A6%82%E4%BD%95%E9%81%BF%E5%85%8DRAG%E4%B8%AD%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%B9%BB%E8%A7%89"><span class="toc-nav-number">1.23.</span> <span class="toc-nav-text">如何避免RAG中大模型的幻觉</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG-%E8%AF%84%E4%BC%B0"><span class="toc-nav-number">1.24.</span> <span class="toc-nav-text">RAG 评估</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%9F%A5%E8%AF%86%E5%BA%93%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%8A%A8%E6%80%81%E4%B8%8E%E6%8C%81%E7%BB%AD%E7%9A%84%E6%9B%B4%E6%96%B0"><span class="toc-nav-number">1.25.</span> <span class="toc-nav-text">RAG知识库如何实现动态与持续的更新</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#RAG%E7%B3%BB%E7%BB%9F%E6%9C%80%E9%9A%BE%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-nav-number">1.26.</span> <span class="toc-nav-text">RAG系统最难的地方</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%BE%AE%E8%B0%83"><span class="toc-nav-number">1.27.</span> <span class="toc-nav-text">微调</span></a></li></ol></li></ol>
     </div>
+  </aside>
+
+
   </div>
 </article>
 
 
-
-<!-- anchorjs start -->
-<!-- async load function -->
+  <!-- async load function -->
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script type="text/javascript">
   // async load function
@@ -1042,7 +1044,6 @@
   }
 </style>
 
-<!-- anchorjs end -->
 
 
 
